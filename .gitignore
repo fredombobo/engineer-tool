@@ -1,0 +1,32 @@
+.hvigor/
+.idea/
+.deveco/
+build/
+entry/build/
+oh_modules/
+**/oh_modules/
+*.hap
+*.hsp
+*.har
+*.p12
+*.cer
+*.p7b
+*.keystore
+*.jks
+.env
+.env.*
+local.properties
+node_modules/
+coverage/
+*.log
+
+# 误生成/临时目录
+AppData/
+Microsoft/
+artifacts/
+.codex-tmp/
+.agents/
+
+# 临时文件
+.tmp_tool_ids.txt
+tmp_*.txt

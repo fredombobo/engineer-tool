@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "工程计算工具箱"
+    },
+    {
+      "name": "module_desc",
+      "value": "工程计算工具箱入口模块"
+    },
+    {
+      "name": "entry_desc",
+      "value": "工程计算工具箱主入口"
+    }
+  ]
+}

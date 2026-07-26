@@ -1,0 +1,1340 @@
+﻿{
+    "activeFeature":  "convection-ht-local-audit",
+    "features":  [
+                     {
+                         "id":  "unit-converter-v1",
+                         "name":  "单位换算 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks",
+                                       "engineering unit pool expansion",
+                                       "reactive category unit refresh",
+                                       "quantity-preserving swap",
+                                       "gauge/absolute pressure bases",
+                                       "unit acceptance contract"
+                                   ],
+                         "smoke":  "On an unlocked API 23 phone, verify category changes length -> velocity -> pressure replace both unit lists; calculate 36 km/h -> 10 m/s; calculate 1 MPa(g) -> 1101.325 kPa(a); swap 1 m -> mm to 1000 mm -> m with result 1 m and no new history; verify result, SI value, trace, warning, favorite, history, and back navigation."
+                     },
+                     {
+                         "id":  "pipe-diameter-calculation-v1",
+                         "name":  "管径计算 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 管径计算, calculate 10 m3/h and 1.5 m/s to verify an inner diameter near 48.56 mm and formula trace."
+                     },
+                     {
+                         "id":  "reynolds-number-v1",
+                         "name":  "雷诺数计算 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 雷诺数计算, use water 20℃ with 1.5 m/s and 100 mm to verify Re near 149431 and turbulent flow."
+                     },
+                     {
+                         "id":  "standard-dn-recommend-v1",
+                         "name":  "标准管径推荐 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "GB/HG/ASME pipe data",
+                                       "schedule filtering",
+                                       "flow velocity check",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 标准管径推荐, calculate 48.56 mm with GB/全部 and 10 m3/h to verify DN50 Sch80 and formula trace."
+                     },
+                     {
+                         "id":  "velocity-reference-v1",
+                         "name":  "流速推荐值 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS query tool",
+                                       "verified velocity reference data",
+                                       "media filtering",
+                                       "condition filtering",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 流速推荐值, query all data to verify 18 recommendations and filter 水 to verify 5 recommendations."
+                     },
+                     {
+                         "id":  "pipe-pressure-drop-v1",
+                         "name":  "管道压降计算 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "Darcy-Weisbach pressure drop",
+                                       "Colebrook friction factor",
+                                       "laminar friction factor",
+                                       "local loss",
+                                       "elevation loss",
+                                       "roughness presets",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 管道压降计算, calculate 10 m3/h, 100 mm, 100 m, water properties to verify total pressure drop near 1.493 kPa."
+                     },
+                     {
+                         "id":  "head-pressure-v1",
+                         "name":  "扬程压力换算 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "head to pressure conversion",
+                                       "pressure to head conversion",
+                                       "density-aware calculation",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 扬程压力换算, calculate 10 m water head to verify 98.1 kPa and 0.981 bar."
+                     },
+                     {
+                         "id":  "pump-head-v1",
+                         "name":  "泵扬程计算 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "Bernoulli total head calculation",
+                                       "pressure head conversion from kPa",
+                                       "loss head and velocity head components",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 泵扬程计算, calculate Δz=10 m, ΔP=98.1 kPa, ρ=1000 kg/m3, hf=2 m, hm=1 m, v=2 m/s to verify total head near 23.204 m."
+                     },
+                     {
+                         "id":  "pump-power-v1",
+                         "name":  "泵功率选择 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "hydraulic power calculation",
+                                       "shaft power calculation",
+                                       "config-based pump efficiency lookup",
+                                       "config-based safety-factor lookup",
+                                       "IEC motor power grade selection",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 泵功率选择, calculate ρ=1000 kg/m3, Q=100 m3/h, H=50 m to verify hydraulic power near 13.625 kW and recommended motor power 30 kW."
+                     },
+                     {
+                         "id":  "npsha-v1",
+                         "name":  "NPSHa 汽蚀余量 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "NPSHa formula",
+                                       "temperature-scoped media density and vapor-pressure presets",
+                                       "absolute-pressure validation",
+                                       "upstream free-surface pressure measurement contract",
+                                       "optional NPSHr dual absolute-margin and ratio check",
+                                       "ratio output",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select NPSHa 汽蚀余量, calculate P1=101.3 kPa(abs), Pv=2.34 kPa(abs), rho=998.2 kg/m3, z=2 m, hf=1 m, NPSHr=3 m to verify NPSHa near 11.106 m."
+                     },
+                     {
+                         "id":  "pump-affinity-v1",
+                         "name":  "泵相似定律 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "flow-speed affinity law",
+                                       "head-speed-square affinity law",
+                                       "power-speed-cube affinity law",
+                                       "target speed, flow, head, and shaft-power inverse modes",
+                                       "homologous-point and system-curve scope warnings",
+                                       "large speed-change warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 泵相似定律, calculate Q1=100 m3/h, H1=50 m, P1=22 kW, N1=2950 rpm, N2=1480 rpm to verify Q2 near 50.169 m3/h, H2 near 12.585 m, and P2 near 2.778 kW."
+                     },
+                     {
+                         "id":  "fan-power-v1",
+                         "name":  "风机功率 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "air power calculation",
+                                       "separated fan-shaft and transmission-input power calculation",
+                                       "matched total-pressure and total-efficiency basis",
+                                       "safe out-of-range motor requirement handling",
+                                       "standard motor grade selection",
+                                       "optional mechanical efficiency",
+                                       "optional safety factor",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 风机功率, calculate Q=5000 m3/h, ΔP=1200 Pa, η=75%, η_mech=98%, K=1.15 to verify air power near 1.667 kW and recommended motor power 3 kW."
+                     },
+                     {
+                         "id":  "npsh-margin-v1",
+                         "name":  "汽蚀余量校核 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "NPSHa minus NPSHr margin",
+                                       "dual absolute-margin and NPSHa ratio classification",
+                                       "suction specific speed calculation",
+                                       "double-suction flow correction",
+                                       "partial-source SI screening threshold",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 汽蚀余量校核, calculate NPSHa=5 m, NPSHr=3 m, N=2950 rpm, Q=0.05 m3/s to verify margin 2 m, margin 66.667%, and S near 289.378."
+                     },
+                     {
+                         "id":  "fitting-resistance-v1",
+                         "name":  "管件局部阻力 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "typed K and Le/D data table",
+                                       "engineering-review corrections for globe and lift-check valves",
+                                       "local resistance coefficient accumulation",
+                                       "equivalent length calculation",
+                                       "optional local pressure drop calculation",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 管件局部阻力, calculate 2 long-radius 90-degree elbows plus 1 open gate valve with D=100 mm, rho=1000 kg/m3, v=2 m/s to verify total K 0.65, Le/D 36, and local pressure drop 1.3 kPa."
+                     },
+                     {
+                         "id":  "gravity-flow-v1",
+                         "name":  "重力流计算 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "medium property interpolation",
+                                       "Bernoulli equation",
+                                       "Darcy-Weisbach friction loss",
+                                       "Colebrook turbulent friction factor",
+                                       "local K loss correction from engineering review",
+                                       "bisection flow solve",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 重力流计算, calculate water at 20 degC, H=5 m, D=100 mm, L=100 m, roughness=0.046 mm, localK=1.5 to verify flow near 62.713 m3/h."
+                     },
+                     {
+                         "id":  "hydraulic-gradient-v1",
+                         "name":  "水力坡度计算 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "Manning open-channel formula",
+                                       "rectangular section geometry",
+                                       "trapezoidal section geometry",
+                                       "circular partial-flow section geometry",
+                                       "known slope to flow mode",
+                                       "known flow to slope mode",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 水力坡度计算, calculate trapezoidal channel n=0.013, b=2 m, h=1 m, m=1.5, i=0.001 to verify flow near 6.2195 m3/s."
+                     },
+                     {
+                         "id":  "pipe-wall-thickness-v1",
+                         "name":  "管道壁厚计算 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "ASME B31.3 / GB/T 20801 reference formula",
+                                       "corrosion allowance",
+                                       "mill tolerance compensation",
+                                       "thick-wall applicability warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 管道壁厚计算, calculate ASME B31.3 with P=1.6 MPa, D=114.3 mm, S=137.9 MPa, E=1, Y=0.4, C=1.5 mm, mill=0.125 to verify nominal thickness 2.48 mm."
+                     },
+                     {
+                         "id":  "pipe-thermal-expansion-v1",
+                         "name":  "管道热膨胀筛查 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS free-expansion and restraint-stress screening",
+                                       "tension-positive signed stress convention",
+                                       "generic material presets with partial source status",
+                                       "optional user-provided allowable-stress ratio",
+                                       "validation and deterministic warning boundaries",
+                                       "ArkUI page with decimal input and stale-result clearing",
+                                       "formula trace, source, local history and favorites hooks",
+                                       "explicit exclusion of loop sizing and code-level pipe flexibility claims"
+                                   ],
+                         "smoke":  "After local closure, open 管道热膨胀 and verify L=100 m, 20->100 degC, alpha=12e-6/K, E=200 GPa, R=0.5, S=138 MPa gives dL=96 mm, full stress=-192 MPa, screened stress=-96 MPa and ratio=0.695652."
+                     },
+                     {
+                         "id":  "pipe-series-parallel-v1",
+                         "name":  "串并联管道 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "Darcy-Weisbach head loss",
+                                       "Colebrook friction factor",
+                                       "series head-loss summation",
+                                       "parallel flow allocation by equal head loss",
+                                       "iteration convergence reporting",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 串并联管道, calculate series mode with water, Q=0.05 m3/s, D/L/eps=0.2/100/0.05 and 0.15/80/0.05 to verify total head loss near 4.7048 m; switch to parallel to verify flow split near 65.55%/34.45%."
+                     },
+                     {
+                         "id":  "water-hammer-v1",
+                         "name":  "水锤压力计算 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "Joukowsky pressure rise",
+                                       "elastic-pipe wave-speed estimate",
+                                       "manual wave-speed mode",
+                                       "critical closure time",
+                                       "slow-closure pressure estimate",
+                                       "fluid and pipe material presets",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 水锤压力计算, calculate water 20°C in steel pipe with D=0.5 m, t=0.008 m, Δv=2 m/s, L=100 m to verify wave speed near 1150.9 m/s and direct pressure rise near 2.2976 MPa."
+                     },
+                     {
+                         "id":  "compressed-air-receiver-v1",
+                         "name":  "压缩空气储气与泄漏 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "available standard storage from receiver volume and absolute pressure range",
+                                       "receiver sizing from standard demand and duration",
+                                       "isolated pressure-decay leak screening",
+                                       "explicit custom standard temperature and absolute pressure",
+                                       "ideal-gas isothermal scope and partial source status",
+                                       "mode-specific validation and deterministic regressions",
+                                       "ArkUI mode selector and decimal input with stale-result clearing",
+                                       "formula trace, source, local history and favorites hooks",
+                                       "explicit exclusion of pressure-vessel, compressor and safety-device design"
+                                   ],
+                         "smoke":  "Open 压缩空气储气与泄漏 and verify V=1 m3, 800->600 kPa(a), Tg=Ts=20 degC and Ps=101.325 kPa(a) gives 1.973847 Sm3; pressure-decay at 120 s gives 0.986923 Sm3/min."
+                     },
+                     {
+                         "id":  "pipe-spec-lookup-v1",
+                         "name":  "管道规格速查 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS query tool",
+                                       "reuse verified GB/HG/ASME pipe standard tables",
+                                       "DN and NPS lookup",
+                                       "schedule filtering",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 管道规格速查, query GB DN50 with all schedules to verify three records and Sch40 OD60.3 x 3.91 / ID52.48 mm; switch to ASME NPS 2 Sch40 to verify OD60.33 x 3.91 mm."
+                     },
+                     {
+                         "id":  "media-property-query-v1",
+                         "name":  "介质物性查询 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS query tool",
+                                       "10 media property tables",
+                                       "1D temperature interpolation",
+                                       "2D temperature-concentration interpolation",
+                                       "dynamic property options",
+                                       "hazard warnings",
+                                       "1 atm gas pressure-basis warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 介质物性查询, query water density at 20 degC to verify 998.2 kg/m3, NaCl solution viscosity at 20 degC and 300 g/L to verify 1.76 cP, and chlorine density at 20 degC to verify pressure-basis warning."
+                     },
+                     {
+                         "id":  "concentration-converter-v1",
+                         "name":  "溶液浓度换算 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "wt percent conversion",
+                                       "mol/L conversion with reviewed formula",
+                                       "g/L conversion",
+                                       "ppm conversion",
+                                       "vol percent estimate warnings",
+                                       "Baume estimate warnings",
+                                       "medium presets",
+                                       "common concentration presets",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select 溶液浓度换算, calculate 1 mol/L HCl with rho=1000 kg/m3 and M=36.46 g/mol to verify 3.646 wt%; calculate 31 wt% HCl to mol/L to verify about 9.803 mol/L; verify vol% and Be conversions emit estimate warnings."
+                     },
+                     {
+                         "id":  "gas-density-v1",
+                         "name":  "Gas Density V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "ideal gas density rho=P*M/(R*T)",
+                                       "gas molar-mass presets",
+                                       "absolute pressure validation",
+                                       "absolute temperature validation",
+                                       "high-pressure warning",
+                                       "low-temperature warning",
+                                       "non-standard-pressure warning",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select gas-density, calculate air at T=293.15 K and P=101.325 kPa(abs) with M=28.97 g/mol to verify density near 1.204 kg/m3; calculate nitrogen at 5000 kPa(abs) to verify high-pressure warning."
+                     },
+                     {
+                         "id":  "solution-preparation-v1",
+                         "name":  "Solution Preparation V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "dilution by target concentration",
+                                       "dilution by target volume",
+                                       "target concentration and volume balance check",
+                                       "two-solution mixing",
+                                       "zero-concentration solvent in mix mode",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select solution-preparation, calculate C1=1 and V1=100 to Ct=0.5 to verify final volume 200 and diluent 100; switch to mix mode and calculate CA=1, VA=50, CB=2, VB=50 to verify mixed concentration 1.5."
+                     },
+                     {
+                         "id":  "ph-calculator-v1",
+                         "name":  "pH Calculator V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "strong acid pH",
+                                       "strong base pH",
+                                       "water autoionization correction",
+                                       "weak acid exact quadratic solve",
+                                       "weak base exact quadratic solve",
+                                       "buffer Henderson-Hasselbalch calculation",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select ph-calculator, calculate strong acid C=0.1 mol/L to verify pH 1.00; switch to buffer mode with pKa=4.76, HA=0.1, A-=0.1 to verify pH 4.76."
+                     },
+                     {
+                         "id":  "pump-system-curve-v1",
+                         "name":  "泵系统曲线交点 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "two-point quadratic pump and system curves",
+                                       "analytic positive-flow operating intersection",
+                                       "density and user-efficiency hydraulic/shaft power chain",
+                                       "partial source status and explicit extrapolation boundary",
+                                       "validation, warnings, ArkUI decimal inputs and stale-result clearing",
+                                       "formula trace, source, local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open 泵系统曲线交点 and verify H0=60 m, Qref=100 m3/h, Hp_ref=45 m, Hstatic=10 m, Hsys_ref=35 m, rho=998, eta=75% gives Qop=111.803 m3/h, Hop=41.25 m and shaft power=16.717 kW."
+                     },
+                     {
+                         "id":  "three-phase-power-v1",
+                         "name":  "三相电功率 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "balanced three-phase current/power bidirectional chain",
+                                       "line-to-line RMS voltage, PF and efficiency distinction",
+                                       "user-provided per-phase R/X voltage-drop and line-loss screening",
+                                       "partial source status and electrical safety boundary",
+                                       "validation and deterministic warning boundaries",
+                                       "ArkUI mode selector and decimal input with stale-result clearing",
+                                       "formula trace, source, local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open 三相电功率 and verify 400 V, 100 A, PF=.9, eta=92%, L=50 m, R=.4, X=.08 gives 69.282 kVA, 62.354 kW input, 57.366 kW output, about 3.420 V drop and 0.600 kW line loss."
+                     },
+                     {
+                         "id":  "vertical-tank-v1",
+                         "name":  "Vertical Tank V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "vertical cylindrical total volume",
+                                       "liquid volume from current level",
+                                       "fill ratio",
+                                       "freeboard volume",
+                                       "inventory mass",
+                                       "optional active component mass",
+                                       "high and low fill warnings",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select vertical-tank, calculate D=4 m, H=10 m, h=6 m, rho=1000 kg/m3, concentration=50 wt% to verify liquid volume 75.398 m3, fill ratio 60%, inventory mass 75.398 t, and active mass 37.699 t."
+                     },
+                     {
+                         "id":  "horizontal-tank-v1",
+                         "name":  "Horizontal Tank V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "horizontal cylinder segment volume",
+                                       "ellipsoidal head partial volume",
+                                       "dished head partial volume with correction factor",
+                                       "no-head mode",
+                                       "fill ratio",
+                                       "inventory mass",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select horizontal-tank, calculate D=2000 mm, L=5000 mm, h=1000 mm, ellipsoidal head, rho=1000 kg/m3 to verify liquid volume 8.901 m3, total volume 17.802 m3, fill ratio 50%, and inventory mass 8.901 t."
+                     },
+                     {
+                         "id":  "spherical-tank-v1",
+                         "name":  "Spherical Tank V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "spherical total volume",
+                                       "spherical-cap liquid volume",
+                                       "empty volume",
+                                       "fill ratio",
+                                       "inventory mass",
+                                       "surface area",
+                                       "high and low fill warnings",
+                                       "partial source-status note",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select spherical-tank, calculate D=10 m, h=5 m, rho=800 kg/m3 to verify liquid volume 261.799 m3, total volume 523.599 m3, fill ratio 50%, inventory mass 209.44 t, and surface area 314.16 m2."
+                     },
+                     {
+                         "id":  "rectangular-tank-v1",
+                         "name":  "Rectangular Tank V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "rectangular base area",
+                                       "total volume",
+                                       "liquid volume",
+                                       "empty volume",
+                                       "fill ratio",
+                                       "inventory mass",
+                                       "high and low fill warnings",
+                                       "partial source-status note",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select rectangular-tank, calculate L=5 m, W=3 m, H=4 m, h=2 m, rho=1000 kg/m3 to verify liquid volume 30 m3, total volume 60 m3, fill ratio 50%, inventory mass 30 t, and base area 15 m2."
+                     },
+                     {
+                         "id":  "tank-wall-thickness-v1",
+                         "name":  "Tank Wall Thickness V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "GB 150 internal-pressure cylindrical shell formula",
+                                       "corrosion allowance",
+                                       "standard plate thickness up-selection",
+                                       "certified-review warning",
+                                       "partial source-status note",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select tank-wall-thickness, calculate P=1.6 MPa, D=2000 mm, sigma=137 MPa, phi=0.85, C=2 mm to verify calculated thickness 13.787 mm, design thickness 15.787 mm, and nominal plate thickness 16 mm."
+                     },
+                     {
+                         "id":  "control-valve-cv-v1",
+                         "name":  "Control Valve Cv V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "ISA 75.01.01 liquid Cv formula",
+                                       "engineering-review-corrected liquid factor 11.56",
+                                       "gas and steam compressible Cv formula",
+                                       "engineering-review-verified N6=2.73",
+                                        "choked-flow handling",
+                                        "explicit valve-specific FL and xT inputs",
+                                        "preset/custom integrity",
+                                        "decimal and stale-result controls",
+                                       "hazardous-medium warnings",
+                                       "partial source-status note",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select control-valve-cv, calculate water W=10000 kg/h, P1=600 kPa(abs), P2=500 kPa(abs), SG=1 to verify Cv 11.560; switch to air W=100 kg/h, P1=500, P2=450, T=300 K, MW=29 to verify Cv about 2.253."
+                     },
+                     {
+                         "id":  "choked-flow-v1",
+                         "name":  "Choked Flow V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "ISA 75.01.01 xT coefficient method",
+                                       "pressure drop ratio x=(P1-P2)/P1",
+                                       "heat-capacity correction Fk=k/1.4",
+                                        "critical pressure ratio xcrit=Fk*xT",
+                                        "critical downstream pressure and reachability",
+                                        "gas preset property integrity",
+                                        "exact critical-boundary regression",
+                                        "choked and near-choked warnings",
+                                       "gas k presets",
+                                       "hazardous gas warnings",
+                                       "verified source-status note",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select choked-flow, calculate air P1=500 kPa(abs), P2=450 kPa(abs), xT=0.72, k=1.4 to verify non-choked margin 0.62; change P2=100 to verify choked flow."
+                     },
+                     {
+                         "id":  "orifice-meter-v1",
+                         "name":  "Orifice Meter V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                        "ISO 5167-1/2:2022 orifice scope",
+                                        "Reader-Harris-Gallagher discharge coefficient",
+                                        "correct M2 and small-pipe terms",
+                                        "coefficient-aware permanent pressure loss",
+                                        "convergence and dynamic applicability status",
+                                       "explicit upstream absolute pressure input",
+                                       "gas expansibility factor",
+                                       "tap correction applied for all beta values",
+                                       "diameter-to-flow mode",
+                                       "flow-to-diameter mode",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                          "smoke":  "Open app, select orifice-meter, calculate liquid D=100 mm, d=50 mm, dP=10 kPa, P1=300 kPa(abs), rho=1000 kg/m3, mu=0.001 Pa*s to verify flow near 19.820 m3/h and permanent loss 7.318 kPa; switch to flow-to-diameter with Q=40 m3/h to verify d near 67.659 mm."
+                     },
+                     {
+                         "id":  "safety-valve-relief-v1",
+                         "name":  "Safety Valve Relief V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                        "API 520 Part I 10th Edition preliminary gas/liquid formulas",
+                                        "API 521 7th Edition preliminary fire heat-input formula",
+                                        "gas/fire critical pressure-ratio proof",
+                                        "explicit Kc and liquid Kw corrections",
+                                       "gas coefficient C calculation",
+                                       "back-pressure correction factor",
+                                       "certified-design warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select safety-valve-relief, calculate gas W=500 kg/h, M=29 g/mol, T=323 K, Z=1, k=1.4, P1=1000 kPa(abs), Kd=0.975, Kb=1 to verify area near 63.31 mm2; switch to liquid Q=10 m3/h, rho=1000 kg/m3, P1=1000, P2=200, Kd=0.62 to verify area near 111.94 mm2; switch to fire Aw=50 m2, F=1, L=2257 kJ/kg to verify fire heat input near 1068 kW and area near 215.73 mm2."
+                     },
+                     {
+                         "id":  "prv-sizing-v1",
+                         "name":  "PRV Sizing V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                        "ISA 75.01.01 preliminary liquid Cv formula",
+                                        "pressure-reducing control-valve identity",
+                                        "not pressure-relief-device danger warning",
+                                        "explicit phase properties and valve coefficients",
+                                        "critical outlet pressure and exact boundaries",
+                                       "liquid FL and Pv/Pc blocked-flow handling",
+                                       "gas and steam compressible Cv formula",
+                                       "gas/steam N6=2.73",
+                                       "compressibility Z density correction",
+                                       "choked-flow warnings",
+                                       "steam density approximation warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select prv-sizing, calculate gas W=500 kg/h, P1=800 kPa(abs), P2=400 kPa(abs), T=323 K, M=29, k=1.4, Z=1, xT=0.72 to verify Cv near 4.054; switch to liquid W=500 kg/h, SG=1, Pv=0, Pc=22100, FL=0.9 to verify Cv near 0.289; switch to steam T=453 K, M=18.015, k=1.33, xT=0.70 to verify Cv near 6.247."
+                     },
+                     {
+                         "id":  "humid-air-properties-v1",
+                         "name":  "湿空气性质 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS ASHRAE/PsychroLib state-point calculator",
+                                       "dry bulb, relative humidity and absolute-pressure inputs",
+                                       "humidity ratio, dew/frost point, enthalpy, specific volume and density outputs",
+                                       "partial source status and ideal-mixture boundary",
+                                       "validation and deterministic warning boundaries",
+                                       "ArkUI decimal input with stale-result clearing",
+                                       "formula trace, source, local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open 湿空气性质 and verify 25 degC, 50% RH, 101.325 kPa(a) gives about 9.881 g/kg_da, 13.864 degC dew point, 50.322 kJ/kg_da and 1.177 kg/m3."
+                     },
+                     {
+                         "id":  "heat-conduction-v1",
+                         "name":  "Heat Conduction V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "Fourier one-dimensional steady-state plane-wall conduction",
+                                       "material thermal-conductivity presets",
+                                       "heat-flow calculation",
+                                       "heat-flux calculation",
+                                       "thermal-resistance calculation",
+                                        "signed heat-flow direction for negative dT",
+                                        "zero-duty physical boundary",
+                                        "mean material temperature and preset integrity",
+                                       "high-heat-flux warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select heat-conduction, calculate k=45 W/(m*K), A=2 m2, dT=100 K, delta=0.01 m to verify Q near 900000 W and q near 450000 W/m2; switch to glass wool k=0.04, A=10, dT=50, delta=0.1 to verify Q near 200 W."
+                     },
+                     {
+                         "id":  "convection-ht-v1",
+                         "name":  "Convection HT V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "Newton cooling-law convection heat transfer",
+                                       "h preset ranges",
+                                       "heat-flow calculation",
+                                       "heat-flux calculation",
+                                       "convection-resistance calculation",
+                                       "signed heat-flow direction for negative dT",
+                                       "preset-range warning",
+                                       "high-heat-flux warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select convection-ht, calculate h=50 W/(m2*K), A=2 m2, dT=80 K to verify Q near 8000 W, q near 4000 W/m2, and R near 0.01 K/W; select natural air with h=10, A=5, dT=20 to verify Q near 1000 W."
+                     },
+                     {
+                          "id":  "exchanger-area-v1",
+                          "name":  "Exchanger Area V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "A=Q/(U*LMTD*Ft)",
+                                       "W and kW heat-duty conversion",
+                                       "U preset ranges",
+                                       "explicit LMTD correction factor",
+                                       "effective temperature difference output",
+                                       "low-Ft warning",
+                                       "U-range warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select exchanger-area, calculate Q=100 kW, U=500 W/(m2*K), LMTD=30 K, Ft=1 to verify area near 6.667 m2; switch unit to W with Q=60000, U=1000, LMTD=20, Ft=0.8 to verify area near 3.75 m2."
+                     },
+                     {
+                          "id":  "lmtd-calc-v1",
+                          "name":  "LMTD Calc V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "parallel-flow terminal temperature differences",
+                                       "counter-flow terminal temperature differences",
+                                       "log-mean temperature difference",
+                                       "arithmetic-limit handling",
+                                       "AMTD error reporting",
+                                       "small-approach warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select lmtd-calc, calculate hot 150-\u003e90 degC and cold 30-\u003e70 degC in counter flow to verify LMTD near 69.521 K; switch to parallel flow to verify LMTD near 55.811 K and AMTD approximation warning."
+                     },
+                     {
+                          "id":  "ntu-effectiveness-v1",
+                          "name":  "NTU Effectiveness V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "parallel-flow effectiveness",
+                                       "counter-flow effectiveness",
+                                       "1-2 shell-and-tube effectiveness",
+                                       "cross-flow both-unmixed effectiveness",
+                                       "Cmin/Cmax/Cr/NTU outputs",
+                                       "heat-duty-per-K output",
+                                       "arrangement warnings",
+                                       "low and high NTU warnings",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select ntu-effectiveness, calculate Ch=5000 W/K, Cc=8000 W/K, U=500 W/(m2*K), A=20 m2 in counter flow to verify effectiveness near 74.866%; switch to parallel flow to verify effectiveness near 59.152%."
+                     },
+                     {
+                          "id":  "insulation-thickness-v1",
+                          "name":  "Insulation Thickness V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "plane-wall heat-loss-limit formula",
+                                       "insulation material k presets",
+                                       "surface-temperature output",
+                                       "actual heat-loss output",
+                                       "zero-thickness no-insulation branch",
+                                       "pipe-diameter-not-in-formula warning",
+                                       "material temperature-limit warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select insulation-thickness, calculate k=0.044 W/(m*K), Tinner=150 degC, Tamb=25 degC, h=10 W/(m2*K), qmax=100 W/m2 to verify thickness near 50.6 mm and surface temperature near 35 degC."
+                     },
+                     {
+                          "id":  "ht-coefficient-lookup-v1",
+                          "name":  "HT Coefficient Lookup V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS query tool",
+                                       "overall heat-transfer coefficient U range data",
+                                       "min/max/typical U outputs",
+                                       "partial source-status marking",
+                                       "reference-only warning",
+                                       "gas-side limiting warning",
+                                       "steam-condensing assumption warning",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select ht-coefficient-lookup, query water-water to verify Utypical 1200 W/(m2*K) and range 800-1700 W/(m2*K); switch to steam-water to verify Utypical 2000 W/(m2*K)."
+                     },
+                     {
+                          "id":  "fin-tube-ht-v1",
+                          "name":  "Fin Tube HT V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "effective outer heat-transfer coefficient",
+                                       "inner-area resistance chain",
+                                       "corrected outer-area U basis",
+                                       "wall-resistance input",
+                                       "area-basis warning",
+                                       "fouling omission warning",
+                                       "low fin-efficiency warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select fin-tube-ht, calculate ho=80 W/(m2*K), hi=3000 W/(m2*K), eta=0.85, Ao/Ai=15, Rwall=0.0002 to verify Ui near 660.6 W/(m2*K), Uo near 44.04 W/(m2*K), and h_eff 68 W/(m2*K)."
+                     },
+                     {
+                          "id":  "heat-loss-v1",
+                          "name":  "Heat Loss V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "plane-wall heat-loss formula",
+                                       "heat flux output",
+                                       "total heat-loss output",
+                                       "surface-temperature output",
+                                       "material k presets",
+                                       "radiation omission warning",
+                                       "plane-wall approximation warning",
+                                       "hot-surface warning",
+                                       "material temperature-limit warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select heat-loss, calculate Tinner=150 degC, Tamb=25 degC, k=0.044 W/(m*K), delta=0.05 m, h=10 W/(m2*K), A=10 m2 to verify Q near 1011 W, q near 101.1 W/m2, and surface temperature near 35.1 degC."
+                     },
+                     {
+                          "id":  "lmtd-correction-v1",
+                          "name":  "LMTD Correction V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "Bowman one-shell-pass correction equation",
+                                       "R equals one limit handling",
+                                       "two-shell-pass reference approximation",
+                                       "cross-flow reference approximations",
+                                       "counter-flow base LMTD calculation",
+                                       "corrected LMTD output",
+                                       "low-Ft warning",
+                                       "P/R range validation",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select lmtd-correction, calculate hot 150-\u003e90 degC and cold 30-\u003e70 degC with 1 shell / 2 tube passes to verify Ft near 0.9105, base LMTD near 69.521 K, and corrected LMTD near 63.298 K."
+                     },
+                     {
+                          "id":  "radiation-ht-v1",
+                          "name":  "Radiation HT V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "Stefan-Boltzmann gray-body radiation",
+                                       "parallel-plate geometry mode",
+                                       "enclosure geometry mode",
+                                       "general view-factor geometry mode",
+                                       "effective emissivity output",
+                                       "heat-flux output",
+                                       "heat-duty output",
+                                       "equivalent h_rad output",
+                                       "geometry approximation warning",
+                                       "emissivity warning",
+                                       "high-temperature warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select radiation-ht, calculate T1=300 degC, T2=50 degC, eps1=0.9, eps2=0.9, A=2 m2 in parallel-plate mode to verify effective emissivity near 0.8182, q near 4500.6 W/m2, Q near 9001.2 W, and h_rad near 18.00 W/(m2*K)."
+                     },
+                     {
+                          "id":  "saturated-steam-v1",
+                          "name":  "Saturated Steam V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "IAPWS/IF97 saturated steam table subset",
+                                       "pressure query mode",
+                                       "temperature query mode",
+                                       "linear interpolation",
+                                       "near-critical warnings",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select saturated-steam, calculate P=0.1 MPa to verify Ts near 99.6 degC, latent heat near 2258 kJ/kg, and vapor density near 0.590 kg/m3; switch to T=100 degC to verify Ps near 0.1019 MPa and interpolation trace."
+                     },
+                     {
+                          "id":  "superheated-steam-v1",
+                          "name":  "Superheated Steam V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "saturation table pressure interpolation",
+                                       "constant-Cp superheat enthalpy estimate",
+                                       "constant-Cp entropy estimate",
+                                       "ideal-gas specific-volume estimate",
+                                       "low-superheat warning",
+                                       "high-pressure warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select superheated-steam, calculate P=500 kPa(abs), T=200 degC to verify Tsat near 151.8 degC, superheat near 48.2 K, h near 2849.3 kJ/kg, and v near 0.4367 m3/kg."
+                     },
+                     {
+                          "id":  "steam-consumption-v1",
+                          "name":  "Steam Consumption V1",
+                          "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "steady heat-balance formula",
+                                       "enthalpy-drop calculation",
+                                       "thermal-efficiency correction",
+                                       "low-enthalpy-drop warning",
+                                       "low-efficiency warning",
+                                       "large-consumption warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select steam-consumption, calculate Q=100 kW, h1=2746 kJ/kg, h2=419 kJ/kg, eta=90% to verify actual consumption near 171.9 kg/h and theoretical consumption near 154.7 kg/h."
+                     },
+                     {
+                         "id":  "condensate-load-v1",
+                         "name":  "Condensate Load V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS calculator",
+                                       "heat-duty to condensate-load formula",
+                                       "latent-heat input",
+                                       "design load factor",
+                                       "high-load-factor warning",
+                                       "unusual-latent-heat warning",
+                                       "large-condensate-load warning",
+                                       "validation",
+                                       "formatting",
+                                       "ArkUI tool page",
+                                       "formula trace",
+                                       "warnings",
+                                       "local history and favorites hooks"
+                                   ],
+                         "smoke":  "Open app, select condensate-load, calculate Q=100 kW, hfg=2257 kJ/kg, K=1.5 to verify operating condensate near 159.5 kg/h and design condensate near 239.3 kg/h."
+                     },
+                     {
+                         "id":  "api23-dev-debug-build-v1",
+                         "name":  "HarmonyOS API23 Dev Debug Build V1",
+                         "status":  "installed-on-device",
+                         "scope":  [
+                                       "DevEco Studio 6.1 / Hvigor 6.24.3 build configuration",
+                                       "HarmonyOS API 23 target metadata",
+                                       "V1 unit-converter runtime route",
+                                       "strict ArkTS compile hardening for V1 files",
+                                       "unsigned HAP packaging",
+                                       "debug signing and WiFi device install handoff"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, confirm BUILD SUCCESSFUL with SignHap, install entry-default-signed.hap to 192.168.0.101:43859, start engineering.tool.calculationb/EntryAbility, then manually verify unit-converter 1 m -\u003e 1000 mm on device."
+                     },
+                     {
+                         "id":  "basic-module-runtime-ui-v1",
+                         "name":  "Basic Module Runtime UI V1",
+                         "status":  "installed-on-device",
+                         "scope":  [
+                                       "home screen clean Chinese labels",
+                                       "ToolRegistry implemented status for the seven 基础与数据 tools",
+                                       "AppShell routes for unit-converter, concentration-converter, media-property-query, pipe-spec-lookup, gas-density, solution-preparation, and ph-calculator",
+                                       "API23 strict ArkTS hardening for the newly routed basic-module pages and domain modules",
+                                       "signed API23 HAP build",
+                                       "WiFi device install and EntryAbility foreground launch"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, install entry-default-signed.hap to 192.168.0.101:43859, start engineering.tool.calculationb/EntryAbility, then manually open each 基础与数据 tool and verify the representative samples from its per-tool feature smoke notes."
+                     },
+                     {
+                         "id":  "fluid-module-runtime-ui-v1",
+                         "name":  "Fluid Module Runtime UI V1",
+                         "status":  "installed-on-device",
+                         "scope":  [
+                                       "ToolRegistry implemented status for all 11 流体输送 tools",
+                                       "AppShell routes for pipe-diameter-calculation, standard-dn-recommend, reynolds-number, velocity-reference, pipe-pressure-drop, fitting-resistance, gravity-flow, hydraulic-gradient, pipe-wall-thickness, pipe-series-parallel, and water-hammer",
+                                       "shared SelectOptions helper for API23 Select option construction",
+                                       "API23 strict ArkTS hardening for newly routed fluid pages and domain modules",
+                                       "signed API23 HAP build",
+                                       "WiFi device install and EntryAbility foreground launch"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, install entry-default-signed.hap to 192.168.0.101:43859, start engineering.tool.calculationb/EntryAbility, then manually open each 流体输送 tool and verify the representative samples from its per-tool feature smoke notes."
+                     },
+                     {
+                         "id":  "pump-fan-runtime-ui-v1",
+                         "name":  "Pump and Fan Runtime UI V1",
+                         "status":  "installed-on-device",
+                         "scope":  [
+                                       "ToolRegistry implemented status for all 7 泵与风机 tools",
+                                       "AppShell routes for pump-power, pump-head, head-pressure, npsha, pump-affinity, fan-power, and npsh-margin",
+                                       "shared SelectOptions helper for API23 Select option construction in HeadPressurePage and NpshaPage",
+                                       "API23 strict ArkTS hardening for newly routed pump/fan domain modules",
+                                       "signed API23 HAP build",
+                                       "WiFi device install and EntryAbility foreground launch"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, install entry-default-signed.hap to 192.168.0.101:43859, start engineering.tool.calculationb/EntryAbility, then manually open each 泵与风机 tool and verify the representative samples from its per-tool feature smoke notes."
+                     },
+                     {
+                         "id":  "tank-runtime-ui-v1",
+                         "name":  "Tank Runtime UI V1",
+                         "status":  "installed-on-device",
+                         "scope":  [
+                                       "ToolRegistry implemented status for all 5 容器与储罐 tools",
+                                       "AppShell routes for vertical-tank, horizontal-tank, spherical-tank, rectangular-tank, and tank-wall-thickness",
+                                       "API23 strict ArkTS hardening for newly routed tank domain modules",
+                                       "signed API23 HAP build",
+                                       "WiFi device install and EntryAbility foreground launch"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, install entry-default-signed.hap to 192.168.0.101:43859, start engineering.tool.calculationb/EntryAbility, then manually open each 容器与储罐 tool and verify the representative samples from its per-tool feature smoke notes."
+                     },
+                     {
+                         "id":  "valve-runtime-ui-v1",
+                         "name":  "Valve Runtime UI V1",
+                         "status":  "installed-on-device",
+                         "scope":  [
+                                       "ToolRegistry implemented status for all 5 阀门与调节 tools",
+                                       "AppShell routes for control-valve-cv, choked-flow, orifice-meter, safety-valve-relief, and prv-sizing",
+                                       "shared SelectOptions helper for API23 Select option construction in valve pages",
+                                       "API23 strict ArkTS hardening for newly routed valve domain modules",
+                                       "signed API23 HAP build",
+                                       "WiFi device install and EntryAbility foreground launch"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, install entry-default-signed.hap to 192.168.0.101:43859, start engineering.tool.calculationb/EntryAbility, then manually open each 阀门与调节 tool and verify the representative samples from its per-tool feature smoke notes."
+                     },
+                     {
+                         "id":  "heat-runtime-ui-v1",
+                         "name":  "Heat Transfer Runtime UI V1",
+                         "status":  "installed-on-device",
+                         "scope":  [
+                                       "ToolRegistry implemented status for all 11 传热计算 tools",
+                                       "AppShell routes for heat-conduction, convection-ht, exchanger-area, lmtd-calc, ntu-effectiveness, insulation-thickness, ht-coefficient-lookup, fin-tube-ht, heat-loss, lmtd-correction, and radiation-ht",
+                                       "shared SelectOptions helper for API23 Select option construction in heat-transfer pages",
+                                       "API23 strict ArkTS hardening for newly routed heat-transfer domain modules",
+                                       "signed API23 HAP build",
+                                       "WiFi device install and EntryAbility foreground launch"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, install entry-default-signed.hap to 192.168.0.101:43859, start engineering.tool.calculationb/EntryAbility, then manually open each 传热计算 tool and verify the representative samples from its per-tool feature smoke notes."
+                     },
+                     {
+                         "id":  "steam-runtime-ui-v1",
+                         "name":  "Steam Runtime UI V1",
+                         "status":  "installed-on-device",
+                         "scope":  [
+                                       "ToolRegistry implemented status for all 4 蒸汽系统 tools",
+                                       "AppShell routes for saturated-steam, superheated-steam, steam-consumption, and condensate-load",
+                                       "shared SelectOptions helper for API23 Select option construction in SaturatedSteamPage",
+                                       "API23 strict ArkTS hardening for newly routed steam domain modules",
+                                       "signed API23 HAP build",
+                                       "WiFi device install and EntryAbility foreground launch"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, install entry-default-signed.hap to 192.168.0.101:43859, start engineering.tool.calculationb/EntryAbility, then manually open each 蒸汽系统 tool and verify the representative samples from its per-tool feature smoke notes."
+                     },
+                     {
+                         "id":  "all-tools-runtime-ui-v1",
+                         "name":  "All Tools Runtime UI V1",
+                         "status":  "installed-on-device",
+                         "scope":  [
+                                       "all 50 tool IDs marked implemented in ToolRegistry",
+                                       "all 50 tool IDs routed from AppShell",
+                                       "API23 strict ArkTS hardening for routed runtime modules",
+                                       "signed API23 HAP build",
+                                       "WiFi device install and EntryAbility foreground launch"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, confirm ToolRegistry has 50 implemented tools, install entry-default-signed.hap to 192.168.0.101:43859, start engineering.tool.calculationb/EntryAbility, then manually smoke-test all 50 tool pages with representative samples."
+                     },
+                     {
+                         "id":  "home-discovery-ui-v1",
+                         "name":  "Home Discovery UI V1",
+                         "status":  "installed-on-device-smoke-passed",
+                         "scope":  [
+                                       "home implemented/total tool count",
+                                       "tool search by Chinese name, module name, or tool ID",
+                                       "module filter select",
+                                       "filtered ToolGrid match counts and empty-search state",
+                                       "recent-tools quick-open rows",
+                                       "updated ProfilePage migration status"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, install entry-default-signed.hap to 192.168.0.101:43859, start engineering.tool.calculationb/EntryAbility, then verify search for 管径, search for NPSH, module filter 蒸汽系统, empty search text, and recent tool quick-open behavior. Phone evidence exists for NPSH search at artifacts/engineering_tool_search_npsh_final.jpeg."
+                     },
+                     {
+                        "id":  "tool-module-collapse-ui-v1",
+                        "name":  "Tool Module Collapse UI V1",
+                        "status":  "implemented-skeleton",
+                         "scope":  [
+                                       "home ToolGrid module header grouping",
+                                       "category expand/collapse interaction",
+                                       "default collapsed category view for large catalog navigation",
+                                       "search/filter-aware auto-expand behavior",
+                                       "global expand/collapse controls for all modules in list mode"
+                                   ],
+                         "smoke":  "在首页无筛选模式下先看到 7 个大类，点击“全部展开”展开所有大类，再次点击“全部收起”恢复折叠；在搜索/模块筛选模式下列表应保持展开。"
+                     },
+                     {
+                         "id":  "local-state-ui-v1",
+                         "name":  "Local State UI V1",
+                         "status":  "installed-on-device-smoke-passed",
+                         "scope":  [
+                                       "AppStateStore subscription after Preferences initialization",
+                                       "automatic tab refresh for disclaimer, recent tools, favorites, and history",
+                                       "history count and max-50 retention text",
+                                       "history clear action",
+                                       "history record open-tool action",
+                                       "favorite count, module label, remove action, and open action"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, reinstall entry-default-signed.hap to 192.168.0.101:43859, start engineering.tool.calculationb/EntryAbility, accept disclaimer, calculate once, verify history count/open/clear, favorite/open persistence, restart the app, and confirm Preferences reloads into Home/History/Favorites/Profile. Phone evidence includes artifacts/engineering_tool_history_after_clear.jpeg, artifacts/engineering_tool_history_after_unit.jpeg, artifacts/engineering_tool_favorites_after_restart.jpeg, artifacts/engineering_tool_profile_after_restart.jpeg, and artifacts/history_after_format_fix.jpeg."
+                     },
+                     {
+                         "id":  "swipe-back-ui-v1",
+                         "name":  "Swipe Back UI V1",
+                         "status":  "installed-on-device-smoke-passed",
+                         "scope":  [
+                                       "shared AppShell active-tool page wrapper",
+                                       "left-side 96vp priority horizontal PanGesture",
+                                       "right-swipe threshold and vertical drift guard",
+                                       "phone uitest smoke from a recently opened tool page",
+                                       "system-edge conflict documented"
+                                   ],
+                         "smoke":  "Run bash scripts/ai/check.sh, install entry-default-signed.hap to 192.168.0.101:43859, open a recent tool, verify the tool page layout contains a Stack and back button, run uitest uiInput swipe 70 1400 500 1400 1200, and verify the returned layout contains Tabs, no back button, and the home 50 / 50 count. Evidence: artifacts/layout_swipe_open.json and artifacts/layout_swipe_return.json."
+                     },
+                     {
+                         "id":  "next-basic-tool",
+                         "name":  "Runtime QA",
+                         "status":  "backlog",
+                         "scope":  [
+                                       "DevEco Previewer or emulator smoke checks for current 50 implemented tools"
+                                   ]
+                     },
+                     {
+                         "id":  "runtime-release-readiness-v1",
+                         "name":  "Runtime and AppGallery release readiness V1",
+                         "status":  "runtime-passed-privacy-url-blocked",
+                         "scope":  [
+                                       "real DevEco Previewer or emulator/device smoke checks for the 4 steam tools",
+                                       "real DevEco Previewer or emulator/device smoke checks for all 50 tools",
+                                       "AppGallery release material checklist",
+                                       "icon asset candidates",
+                                       "screenshot evidence from real runtime",
+                                       "release signing readiness",
+                                       "privacy-policy and privacy-label readiness"
+                                   ],
+                         "smoke":  "Start a Previewer/emulator/device target, verify steam tools first, then all 50 tools, capture screenshots, and re-run scripts/release/check_appgallery_readiness.ps1 with no FAIL rows."
+                     }
+                 ]
+}
+
