@@ -30,3 +30,9 @@ artifacts/
 # 临时文件
 .tmp_tool_ids.txt
 tmp_*.txt
+
+# 测试/编译缓存
+entry/.test/
+**/.test/
+**/cache/
+**/.ts_checker_cache
