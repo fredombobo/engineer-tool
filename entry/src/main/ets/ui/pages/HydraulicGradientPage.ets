@@ -23,6 +23,7 @@ import {
 import { appStateStore } from '../../storage/AppStateStore';
 import { FormulaTrace } from '../components/FormulaTrace';
 import { ResultCard } from '../components/ResultCard';
+import { SelectionButton } from '../components/SelectionButton';
 import { selectOption } from '../components/SelectOptions';
 import { WarningBanner } from '../components/WarningBanner';
 import { AppColors, AppSpacing, getSelectArrowModifier } from '../theme/Tokens';
@@ -213,15 +214,15 @@ export struct HydraulicGradientPage {
             .onSelect((index: number) => this.applyPreset(index))
 
           Row({ space: AppSpacing.sm }) {
-            this.toggleButton('矩形', this.shape === 'rectangular', () => this.selectShape('rectangular'))
-            this.toggleButton('梯形', this.shape === 'trapezoidal', () => this.selectShape('trapezoidal'))
-            this.toggleButton('圆形', this.shape === 'circular', () => this.selectShape('circular'))
+            SelectionButton({ label: '矩形', selected: this.shape === 'rectangular', onSelect: () => this.selectShape('rectangular') })
+            SelectionButton({ label: '梯形', selected: this.shape === 'trapezoidal', onSelect: () => this.selectShape('trapezoidal') })
+            SelectionButton({ label: '圆形', selected: this.shape === 'circular', onSelect: () => this.selectShape('circular') })
           }
           .width('100%')
 
           Row({ space: AppSpacing.sm }) {
-            this.toggleButton('求流量', this.target === 'flow', () => this.selectTarget('flow'))
-            this.toggleButton('求坡度', this.target === 'slope', () => this.selectTarget('slope'))
+            SelectionButton({ label: '求流量', selected: this.target === 'flow', onSelect: () => this.selectTarget('flow') })
+            SelectionButton({ label: '求坡度', selected: this.target === 'slope', onSelect: () => this.selectTarget('slope') })
           }
           .width('100%')
         }
@@ -296,16 +297,6 @@ export struct HydraulicGradientPage {
     .height('100%')
     .align(Alignment.TopStart)
     .backgroundColor(AppColors.background)
-  }
-
-  @Builder
-  private toggleButton(label: string, active: boolean, onClick: () => void) {
-    Button(label)
-      .height(36)
-      .layoutWeight(1)
-      .backgroundColor(active ? AppColors.blue : AppColors.background)
-      .fontColor(active ? '#FFFFFF' : AppColors.textPrimary)
-      .onClick(onClick)
   }
 
   @Builder

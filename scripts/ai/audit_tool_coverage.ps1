@@ -16,6 +16,7 @@ $expectedToolIds = @(
   'reynolds-number',
   'velocity-reference',
   'pipe-pressure-drop',
+  'gas-reducer-pressure-drop',
   'fitting-resistance',
   'gravity-flow',
   'hydraulic-gradient',
@@ -74,6 +75,7 @@ $pageFiles = @{
   'reynolds-number' = 'ReynoldsNumberPage.ets'
   'velocity-reference' = 'VelocityReferencePage.ets'
   'pipe-pressure-drop' = 'PipePressureDropPage.ets'
+  'gas-reducer-pressure-drop' = 'GasReducerPressureDropPage.ets'
   'fitting-resistance' = 'FittingResistancePage.ets'
   'gravity-flow' = 'GravityFlowPage.ets'
   'hydraulic-gradient' = 'HydraulicGradientPage.ets'

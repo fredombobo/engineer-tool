@@ -21,6 +21,7 @@ import {
 import { appStateStore } from '../../storage/AppStateStore';
 import { FormulaTrace } from '../components/FormulaTrace';
 import { ResultCard } from '../components/ResultCard';
+import { SelectionButton } from '../components/SelectionButton';
 import { WarningBanner } from '../components/WarningBanner';
 import { AppColors, AppSpacing } from '../theme/Tokens';
 
@@ -181,8 +182,16 @@ export struct PipeSeriesParallelPage {
             .fontColor(AppColors.textPrimary)
 
           Row({ space: AppSpacing.sm }) {
-            this.toggleButton('串联', this.mode === 'series', () => { this.mode = 'series'; this.clearResult(); })
-            this.toggleButton('并联', this.mode === 'parallel', () => { this.mode = 'parallel'; this.clearResult(); })
+            SelectionButton({
+              label: '串联',
+              selected: this.mode === 'series',
+              onSelect: () => { this.mode = 'series'; this.clearResult(); }
+            })
+            SelectionButton({
+              label: '并联',
+              selected: this.mode === 'parallel',
+              onSelect: () => { this.mode = 'parallel'; this.clearResult(); }
+            })
           }
           .width('100%')
 
@@ -303,16 +312,6 @@ export struct PipeSeriesParallelPage {
     .backgroundColor(AppColors.surface)
     .borderRadius(8)
     .border({ width: 1, color: AppColors.border })
-  }
-
-  @Builder
-  private toggleButton(label: string, active: boolean, onClick: () => void) {
-    Button(label)
-      .height(36)
-      .layoutWeight(1)
-      .backgroundColor(active ? AppColors.blue : AppColors.background)
-      .fontColor(active ? '#FFFFFF' : AppColors.textPrimary)
-      .onClick(onClick)
   }
 
   @Builder

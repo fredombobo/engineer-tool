@@ -18,7 +18,6 @@ This worksheet records the answers that must be copied into AppGallery Connect p
 
 | Data | Stored where | Purpose | Leaves device |
 | --- | --- | --- | --- |
-| Disclaimer accepted flag | local Preferences/app state | avoid repeatedly showing the same disclaimer | no |
 | Recent tools | local Preferences/app state | quick entry for repeated work | no |
 | Favorite tools | local Preferences/app state | user-selected shortcuts | no |
 | Calculation history | local Preferences/app state | local review of recent calculations | no |
@@ -26,7 +25,7 @@ This worksheet records the answers that must be copied into AppGallery Connect p
 ## AGC Entry Guidance
 
 - Personal information collection: yes, to remain consistent with the published AGC-hosted policy's disclosure of device-local processing.
-- Data items: `收藏记录`, `应用设置信息`, and custom local data `工程计算输入参数、计算结果、历史记录、最近使用工具和免责声明确认状态`.
+- Data items: `收藏记录`, `应用设置信息`, and custom local data `工程计算输入参数、计算结果、历史记录和最近使用工具`.
 - Purpose: implement requested app functions.
 - Collection mode: only while the user actively uses the relevant function; no background collection.
 - Storage: current device local storage only; no server upload and no cross-border transfer.

@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "engineering.tool.calculationb",
     "vendor": "engineering-tools",
-    "versionCode": 2,
-    "versionName": "2.0.0",
+    "versionCode": 3,
+    "versionName": "2.1.0",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
   }

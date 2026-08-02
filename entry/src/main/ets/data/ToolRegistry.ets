@@ -36,6 +36,7 @@ export const TOOL_MODULES: ToolModule[] = [
       tool('reynolds-number', '雷诺数计算', 'fluid', '流体输送', true),
       tool('velocity-reference', '流速推荐值', 'fluid', '流体输送', true),
       tool('pipe-pressure-drop', '管道压降计算', 'fluid', '流体输送', true),
+      tool('gas-reducer-pressure-drop', '气体大小头压降', 'fluid', '流体输送', true),
       tool('fitting-resistance', '管件局部阻力', 'fluid', '流体输送', true),
       tool('gravity-flow', '重力流计算', 'fluid', '流体输送', true),
       tool('hydraulic-gradient', '水力坡度计算', 'fluid', '流体输送', true),

@@ -33,9 +33,9 @@ export interface AppSpacingTokens {
 export type AppThemeId = 'teal' | 'berryGray' | 'night';
 
 const TEAL_THEME: AppColorTokens = {
-  brand: '#0F766E',
-  brandDark: '#115E59',
-  blue: '#2563EB',
+  brand: '#2457A6',
+  brandDark: '#173B73',
+  blue: '#2457A6',
   green: '#15803D',
   orange: '#C2410C',
   textPrimary: '#172033',
@@ -45,8 +45,8 @@ const TEAL_THEME: AppColorTokens = {
   background: '#F6F8FA',
   surface: '#FFFFFF',
   surfaceSubtle: '#F1F5F9',
-  accentSurface: '#ECFDF5',
-  accentBorder: '#99F6E4',
+  accentSurface: '#EEF4FF',
+  accentBorder: '#AFC7EE',
   warningSurface: '#FFF7ED',
   dangerSurface: '#FEF2F2',
   warning: '#B45309',
@@ -77,8 +77,8 @@ const BERRY_GRAY_THEME: AppColorTokens = {
 };
 
 const NIGHT_THEME: AppColorTokens = {
-  brand: '#14B8A6',
-  brandDark: '#99F6E4',
+  brand: '#5B8FE8',
+  brandDark: '#B9D2FF',
   blue: '#38BDF8',
   green: '#4ADE80',
   orange: '#FDBA74',
@@ -89,8 +89,8 @@ const NIGHT_THEME: AppColorTokens = {
   background: '#101417',
   surface: '#182126',
   surfaceSubtle: '#223038',
-  accentSurface: '#123D3B',
-  accentBorder: '#277A73',
+  accentSurface: '#172B4D',
+  accentBorder: '#4169A8',
   warningSurface: '#3D2B1A',
   dangerSurface: '#412126',
   warning: '#FDBA74',
@@ -170,7 +170,7 @@ export function getThemeLabel(themeId: AppThemeId): string {
   if (themeId === 'night') {
     return '夜间模式';
   }
-  return '青绿浅色';
+  return '工业蓝浅色';
 }
 
 export const AppSpacing: AppSpacingTokens = {

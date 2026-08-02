@@ -4,13 +4,13 @@ param(
 
   [string]$ExpectedBundleName = '',
 
-  [string]$ExpectedVersionName = '',
-
-  [int]$ExpectedVersionCode = -1,
-
   [string]$CertificatePath = '',
 
-  [string]$KeystorePath = ''
+  [string]$KeystorePath = '',
+
+  [System.Security.SecureString]$KeystorePassword,
+
+  [switch]$Strict
 )
 
 Set-StrictMode -Version Latest
@@ -18,6 +18,7 @@ $ErrorActionPreference = 'Stop'
 
 $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $items = New-Object System.Collections.Generic.List[object]
+$strictSigningWarnings = New-Object System.Collections.Generic.List[string]
 
 function Add-Check {
   param(
@@ -32,6 +33,14 @@ function Add-Check {
     evidence = $Evidence
     nextAction = $NextAction
   })
+  if ($Strict -and ($Status -eq 'WARN') -and (
+      ($Item -eq 'distribution type') -or
+      ($Item -eq 'bundle match') -or
+      ($Item -eq 'embedded distribution certificate') -or
+      ($Item -eq 'provided certificate') -or
+      ($Item -eq 'keystore/private key'))) {
+    $strictSigningWarnings.Add($Item)
+  }
 }
 
 function Read-Json {
@@ -60,7 +69,8 @@ function Safe-GetProperty {
   if ($null -eq $Obj) {
     return $null
   }
-  if ($Obj.PSObject.Properties.Name -contains $Name) {
+  $propertyNames = @($Obj.PSObject.Properties | ForEach-Object { $_.Name })
+  if ($propertyNames -contains $Name) {
     return $Obj.$Name
   }
   return $null
@@ -82,12 +92,49 @@ if ([string]::IsNullOrWhiteSpace($ExpectedBundleName)) {
   if (Test-Path -LiteralPath $appJsonPath) {
     $appJson = Read-Json $appJsonPath
     $ExpectedBundleName = $appJson.app.bundleName
-    if ([string]::IsNullOrWhiteSpace($ExpectedVersionName)) {
-      $ExpectedVersionName = $appJson.app.versionName
+  }
+}
+
+function Get-PublicKeyFingerprint {
+  param([System.Security.Cryptography.X509Certificates.X509Certificate2]$Certificate)
+  $sha = [System.Security.Cryptography.SHA256]::Create()
+  try {
+    return [Convert]::ToBase64String($sha.ComputeHash($Certificate.GetPublicKey()))
+  } finally {
+    $sha.Dispose()
+  }
+}
+
+function Get-CertificateCandidates {
+  param([string]$Path)
+  $bytes = [System.IO.File]::ReadAllBytes($Path)
+  $ascii = [System.Text.Encoding]::ASCII.GetString($bytes)
+  $matches = [regex]::Matches(
+    $ascii,
+    '-----BEGIN CERTIFICATE-----\s*(.*?)\s*-----END CERTIFICATE-----',
+    [System.Text.RegularExpressions.RegexOptions]::Singleline
+  )
+  if ($matches.Count -gt 0) {
+    $certificates = New-Object System.Collections.Generic.List[System.Security.Cryptography.X509Certificates.X509Certificate2]
+    foreach ($match in $matches) {
+      $base64 = $match.Groups[1].Value -replace '\s', ''
+      $certificates.Add([System.Security.Cryptography.X509Certificates.X509Certificate2]::new([Convert]::FromBase64String($base64)))
     }
-    if ($ExpectedVersionCode -lt 0) {
-      $ExpectedVersionCode = [int]$appJson.app.versionCode
-    }
+    return @($certificates)
+  }
+
+  $collection = [System.Security.Cryptography.X509Certificates.X509Certificate2Collection]::new()
+  $collection.Import($bytes)
+  return @($collection)
+}
+
+function Get-PlainPassword {
+  param([System.Security.SecureString]$SecureValue)
+  $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($SecureValue)
+  try {
+    return [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
+  } finally {
+    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer)
   }
 }
 
@@ -134,20 +181,10 @@ if ((Safe-GetProperty -Obj $profile -Name 'app-distribution-type') -eq 'app_gall
   Add-Check 'FAIL' 'distribution type' (Safe-GetProperty -Obj $profile -Name 'app-distribution-type') 'use an AppGallery distribution profile'
 }
 
-if ([string]::IsNullOrWhiteSpace($ExpectedVersionName)) {
-  Add-Check 'WARN' 'version name match' "profile=$($profile.'version-name'); no expected version supplied" 'pass -ExpectedVersionName or run from the project root'
-} elseif ($profile.'version-name' -eq $ExpectedVersionName) {
-  Add-Check 'PASS' 'version name match' $profile.'version-name' 'no action'
+if (($profile.'version-name' -eq '2.0.0') -and ([int]$profile.'version-code' -eq 2)) {
+  Add-Check 'PASS' 'profile schema version' "$($profile.'version-name') / $($profile.'version-code')" 'this is the Provision Profile format version, not the application version'
 } else {
-  Add-Check 'FAIL' 'version name match' "profile=$($profile.'version-name'); expected=$ExpectedVersionName" 'download the Release Profile for the app version or align AppScope/app.json5 intentionally'
-}
-
-if ($ExpectedVersionCode -lt 0) {
-  Add-Check 'WARN' 'version code match' "profile=$($profile.'version-code'); no expected version supplied" 'pass -ExpectedVersionCode or run from the project root'
-} elseif ([int]$profile.'version-code' -eq $ExpectedVersionCode) {
-  Add-Check 'PASS' 'version code match' "$($profile.'version-code')" 'no action'
-} else {
-  Add-Check 'FAIL' 'version code match' "profile=$($profile.'version-code'); expected=$ExpectedVersionCode" 'download the Release Profile for the app version or align AppScope/app.json5 intentionally'
+  Add-Check 'WARN' 'profile schema version' "$($profile.'version-name') / $($profile.'version-code')" 'confirm the Profile schema with the current Huawei signing tools; do not compare it to AppScope versionName/versionCode'
 }
 
 $bundleInfo = $profile.'bundle-info'
@@ -220,14 +257,17 @@ if (-not [string]::IsNullOrWhiteSpace($CertificatePath)) {
     Add-Check 'FAIL' 'provided certificate' $CertificatePath 'select an existing .cer file'
   } else {
     try {
-      $providedCert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($CertificatePath)
-      $chainThumbprints = @($cms.Certificates | ForEach-Object { $_.Thumbprint })
-      if ($distributionCert -and ($providedCert.Thumbprint -eq $distributionCert.Thumbprint)) {
-        Add-Check 'PASS' 'provided certificate' "matches embedded distribution certificate; thumbprint=$($providedCert.Thumbprint)" 'ensure the matching private key/keystore is available locally'
-      } elseif ($chainThumbprints -contains $providedCert.Thumbprint) {
-        Add-Check 'PASS' 'provided certificate' "appears in profile signer chain; thumbprint=$($providedCert.Thumbprint)" 'this certificate alone is not the app private signing key'
+      $providedCertificates = @(Get-CertificateCandidates -Path $CertificatePath)
+      $exactMatch = @($providedCertificates | Where-Object { $distributionCert -and ($_.Thumbprint -eq $distributionCert.Thumbprint) } | Select-Object -First 1)
+      $publicKeyMatch = @($providedCertificates | Where-Object {
+        $distributionCert -and ((Get-PublicKeyFingerprint -Certificate $_) -eq (Get-PublicKeyFingerprint -Certificate $distributionCert))
+      } | Select-Object -First 1)
+      if ($exactMatch.Count -gt 0) {
+        Add-Check 'PASS' 'provided certificate' "certificate chain contains the embedded distribution certificate; thumbprint=$($exactMatch[0].Thumbprint)" 'ensure the matching private key/keystore is available locally'
+      } elseif ($publicKeyMatch.Count -gt 0) {
+        Add-Check 'PASS' 'provided certificate' "certificate chain contains the embedded distribution public key; thumbprint=$($publicKeyMatch[0].Thumbprint)" 'ensure the matching private key/keystore is available locally'
       } else {
-        Add-Check 'FAIL' 'provided certificate' "thumbprint=$($providedCert.Thumbprint) not found in profile payload or signer chain" 'select the AGC certificate that belongs to this profile'
+        Add-Check 'FAIL' 'provided certificate' "none of $($providedCertificates.Count) certificate(s) match the embedded distribution public key" 'select the AGC application certificate that belongs to this profile, not merely its Huawei root chain'
       }
     } catch {
       Add-Check 'FAIL' 'provided certificate' $_.Exception.Message 'select a valid .cer file'
@@ -238,7 +278,35 @@ if (-not [string]::IsNullOrWhiteSpace($CertificatePath)) {
 if ([string]::IsNullOrWhiteSpace($KeystorePath)) {
   Add-Check 'WARN' 'keystore/private key' 'not provided' 'configure DevEco signing with the private key/keystore that matches the embedded distribution certificate'
 } elseif (Test-Path -LiteralPath $KeystorePath) {
-  Add-Check 'PASS' 'keystore/private key' $KeystorePath 'do not commit keystores or passwords'
+  if ($null -eq $KeystorePassword) {
+    Add-Check 'WARN' 'keystore/private key' 'keystore exists; private-key and public-key match not verified because no SecureString password was supplied' 'pass -KeystorePassword securely or verify through DevEco Studio; do not print the password'
+  } else {
+    $plainPassword = ''
+    try {
+      $plainPassword = Get-PlainPassword -SecureValue $KeystorePassword
+      $keystoreCertificates = [System.Security.Cryptography.X509Certificates.X509Certificate2Collection]::new()
+      $keystoreCertificates.Import(
+        $KeystorePath,
+        $plainPassword,
+        [System.Security.Cryptography.X509Certificates.X509KeyStorageFlags]::EphemeralKeySet
+      )
+      $privateCertificates = @($keystoreCertificates | Where-Object { $_.HasPrivateKey })
+      $matchingPrivateKey = @($privateCertificates | Where-Object {
+        $distributionCert -and ((Get-PublicKeyFingerprint -Certificate $_) -eq (Get-PublicKeyFingerprint -Certificate $distributionCert))
+      } | Select-Object -First 1)
+      if ($matchingPrivateKey.Count -gt 0) {
+        Add-Check 'PASS' 'keystore/private key' 'keystore contains a private key matching the embedded distribution certificate' 'keep the keystore and password outside Git'
+      } elseif ($privateCertificates.Count -eq 0) {
+        Add-Check 'FAIL' 'keystore/private key' 'keystore opened but contains no private key' 'select the original P12 generated for the AGC certificate CSR'
+      } else {
+        Add-Check 'FAIL' 'keystore/private key' 'keystore private key does not match the embedded distribution certificate' 'select the original P12 generated for this AGC certificate CSR'
+      }
+    } catch {
+      Add-Check 'FAIL' 'keystore/private key' $_.Exception.Message 'verify the P12 password and select the matching original keystore'
+    } finally {
+      $plainPassword = ''
+    }
+  }
 } else {
   Add-Check 'FAIL' 'keystore/private key' $KeystorePath 'select the local keystore/private key generated or imported for this AGC release certificate'
 }
@@ -249,6 +317,9 @@ $passCount = @($items | Where-Object { $_.status -eq 'PASS' }).Count
 $warnCount = @($items | Where-Object { $_.status -eq 'WARN' }).Count
 $failCount = @($items | Where-Object { $_.status -eq 'FAIL' }).Count
 Write-Output "summary: pass=$passCount warn=$warnCount fail=$failCount"
-if ($failCount -gt 0) {
+if ($Strict -and ($strictSigningWarnings.Count -gt 0)) {
+  Write-Output "strict signing blockers: $($strictSigningWarnings.Count)"
+}
+if (($failCount -gt 0) -or ($Strict -and ($strictSigningWarnings.Count -gt 0))) {
   exit 1
 }

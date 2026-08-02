@@ -27,6 +27,7 @@ import { PipeStandardData, PipeStandardId } from '../../domain/tools/standard_dn
 import { appStateStore } from '../../storage/AppStateStore';
 import { FormulaTrace } from '../components/FormulaTrace';
 import { ResultCard } from '../components/ResultCard';
+import { SelectionButton } from '../components/SelectionButton';
 import { WarningBanner } from '../components/WarningBanner';
 import { AppColors, AppSpacing, getSelectArrowModifier } from '../theme/Tokens';
 
@@ -241,13 +242,21 @@ export struct PipeSpecLookupPage {
             })
 
           Row({ space: AppSpacing.sm }) {
-            this.toggleButton('DN', this.searchType === 'dn', () => {
-              this.searchType = 'dn';
-              this.resetSelection();
+            SelectionButton({
+              label: 'DN',
+              selected: this.searchType === 'dn',
+              onSelect: () => {
+                this.searchType = 'dn';
+                this.resetSelection();
+              }
             })
-            this.toggleButton('NPS', this.searchType === 'nps', () => {
-              this.searchType = 'nps';
-              this.resetSelection();
+            SelectionButton({
+              label: 'NPS',
+              selected: this.searchType === 'nps',
+              onSelect: () => {
+                this.searchType = 'nps';
+                this.resetSelection();
+              }
             })
           }
           .width('100%')
@@ -349,13 +358,4 @@ export struct PipeSpecLookupPage {
     .backgroundColor(AppColors.background)
   }
 
-  @Builder
-  private toggleButton(label: string, active: boolean, onClick: () => void) {
-    Button(label)
-      .height(36)
-      .layoutWeight(1)
-      .backgroundColor(active ? AppColors.brand : AppColors.background)
-      .fontColor(active ? '#FFFFFF' : AppColors.textPrimary)
-      .onClick(onClick)
-  }
 }

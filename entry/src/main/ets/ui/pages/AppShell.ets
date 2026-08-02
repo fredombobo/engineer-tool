@@ -1,11 +1,10 @@
 ﻿import { AppColors } from '../theme/Tokens';
-import { AppThemeId } from '../theme/Tokens';
+import { AppThemeId, getAppThemeColors } from '../theme/Tokens';
 import { HomePage } from './HomePage';
 import { applyAppTheme } from '../theme/Tokens';
 import { HistoryPage } from './HistoryPage';
 import { FavoritesPage } from './FavoritesPage';
 import { ProfilePage } from './ProfilePage';
-import common from '@ohos.app.ability.common';
 
 import { UnitConverterPage } from './UnitConverterPage';
 import { ConcentrationConverterPage } from './ConcentrationConverterPage';
@@ -19,12 +18,15 @@ import { StandardDNPage } from './StandardDNPage';
 import { ReynoldsNumberPage } from './ReynoldsNumberPage';
 import { VelocityReferencePage } from './VelocityReferencePage';
 import { PipePressureDropPage } from './PipePressureDropPage';
+import { GasReducerPressureDropPage } from './GasReducerPressureDropPage';
 import { FittingResistancePage } from './FittingResistancePage';
 import { GravityFlowPage } from './GravityFlowPage';
 import { HydraulicGradientPage } from './HydraulicGradientPage';
 import { PipeWallThicknessPage } from './PipeWallThicknessPage';
+import { PipeThermalExpansionPage } from './PipeThermalExpansionPage';
 import { PipeSeriesParallelPage } from './PipeSeriesParallelPage';
 import { WaterHammerPage } from './WaterHammerPage';
+import { CompressedAirReceiverPage } from './CompressedAirReceiverPage';
 import { PumpPowerPage } from './PumpPowerPage';
 import { PumpHeadPage } from './PumpHeadPage';
 import { HeadPressurePage } from './HeadPressurePage';
@@ -32,6 +34,8 @@ import { NpshaPage } from './NpshaPage';
 import { PumpAffinityPage } from './PumpAffinityPage';
 import { FanPowerPage } from './FanPowerPage';
 import { NpshMarginPage } from './NpshMarginPage';
+import { PumpSystemCurvePage } from './PumpSystemCurvePage';
+import { ThreePhasePowerPage } from './ThreePhasePowerPage';
 import { VerticalTankPage } from './VerticalTankPage';
 import { HorizontalTankPage } from './HorizontalTankPage';
 import { SphericalTankPage } from './SphericalTankPage';
@@ -42,6 +46,7 @@ import { ChokedFlowPage } from './ChokedFlowPage';
 import { OrificeMeterPage } from './OrificeMeterPage';
 import { SafetyValveReliefPage } from './SafetyValveReliefPage';
 import { PrvSizingPage } from './PrvSizingPage';
+import { HumidAirPropertiesPage } from './HumidAirPropertiesPage';
 import { HeatConductionPage } from './HeatConductionPage';
 import { ConvectionHtPage } from './ConvectionHtPage';
 import { ExchangerAreaPage } from './ExchangerAreaPage';
@@ -72,12 +77,15 @@ const ROUTED_TOOL_IDS: string[] = [
   'reynolds-number',
   'velocity-reference',
   'pipe-pressure-drop',
+  'gas-reducer-pressure-drop',
   'fitting-resistance',
   'gravity-flow',
   'hydraulic-gradient',
   'pipe-wall-thickness',
+  'pipe-thermal-expansion',
   'pipe-series-parallel',
   'water-hammer',
+  'compressed-air-receiver',
   'pump-power',
   'pump-head',
   'head-pressure',
@@ -85,6 +93,8 @@ const ROUTED_TOOL_IDS: string[] = [
   'pump-affinity',
   'fan-power',
   'npsh-margin',
+  'pump-system-curve',
+  'three-phase-power',
   'vertical-tank',
   'horizontal-tank',
   'spherical-tank',
@@ -95,6 +105,7 @@ const ROUTED_TOOL_IDS: string[] = [
   'orifice-meter',
   'safety-valve-relief',
   'prv-sizing',
+  'humid-air-properties',
   'heat-conduction',
   'convection-ht',
   'exchanger-area',
@@ -125,12 +136,15 @@ const AUDITED_TOOL_IDS: string[] = [
   'reynolds-number',
   'velocity-reference',
   'pipe-pressure-drop',
+  'gas-reducer-pressure-drop',
   'fitting-resistance',
   'gravity-flow',
   'hydraulic-gradient',
   'pipe-wall-thickness',
+  'pipe-thermal-expansion',
   'pipe-series-parallel',
   'water-hammer',
+  'compressed-air-receiver',
   'pump-power',
   'pump-head',
   'head-pressure',
@@ -138,6 +152,8 @@ const AUDITED_TOOL_IDS: string[] = [
   'pump-affinity',
   'fan-power',
   'npsh-margin',
+  'pump-system-curve',
+  'three-phase-power',
   'vertical-tank',
   'horizontal-tank',
   'spherical-tank',
@@ -148,6 +164,7 @@ const AUDITED_TOOL_IDS: string[] = [
   'orifice-meter',
   'safety-valve-relief',
   'prv-sizing',
+  'humid-air-properties',
   'heat-conduction',
   'convection-ht',
   'exchanger-area',
@@ -203,37 +220,12 @@ export struct AppShell {
     this.appState = appStateStore.getSnapshot();
   }
 
-  private acceptDisclaimer(): void {
-    this.appState = appStateStore.acceptDisclaimer();
-  }
-
   private clearHistory(): void {
     this.appState = appStateStore.clearHistory();
   }
 
   private removeFavorite(toolId: string): void {
     this.appState = appStateStore.removeFavorite(toolId);
-  }
-
-  @Builder
-  private ConsentSection(title: string, body: string) {
-    Column({ space: 4 }) {
-      Text(title)
-        .fontSize(15)
-        .fontWeight(FontWeight.Medium)
-        .fontColor(AppColors.textPrimary)
-      Text(body)
-        .fontSize(13)
-        .fontColor(AppColors.textSecondary)
-        .lineHeight(20)
-        .textAlign(TextAlign.Start)
-    }
-    .width('100%')
-    .alignItems(HorizontalAlign.Start)
-    .padding(12)
-    .backgroundColor(AppColors.surface)
-    .borderRadius(8)
-    .border({ width: 1, color: AppColors.border })
   }
 
   private handleSwipeBackStart(event: GestureEvent): void {
@@ -609,6 +601,48 @@ export struct AppShell {
           this.appState = appStateStore.getSnapshot();
         }
       })
+    } else if (this.activeToolId === 'gas-reducer-pressure-drop') {
+      GasReducerPressureDropPage({
+        onBack: () => this.closeTool(),
+        onStateChange: () => {
+          this.appState = appStateStore.getSnapshot();
+        }
+      })
+    } else if (this.activeToolId === 'pipe-thermal-expansion') {
+      PipeThermalExpansionPage({
+        onBack: () => this.closeTool(),
+        onStateChange: () => {
+          this.appState = appStateStore.getSnapshot();
+        }
+      })
+    } else if (this.activeToolId === 'compressed-air-receiver') {
+      CompressedAirReceiverPage({
+        onBack: () => this.closeTool(),
+        onStateChange: () => {
+          this.appState = appStateStore.getSnapshot();
+        }
+      })
+    } else if (this.activeToolId === 'pump-system-curve') {
+      PumpSystemCurvePage({
+        onBack: () => this.closeTool(),
+        onStateChange: () => {
+          this.appState = appStateStore.getSnapshot();
+        }
+      })
+    } else if (this.activeToolId === 'three-phase-power') {
+      ThreePhasePowerPage({
+        onBack: () => this.closeTool(),
+        onStateChange: () => {
+          this.appState = appStateStore.getSnapshot();
+        }
+      })
+    } else if (this.activeToolId === 'humid-air-properties') {
+      HumidAirPropertiesPage({
+        onBack: () => this.closeTool(),
+        onStateChange: () => {
+          this.appState = appStateStore.getSnapshot();
+        }
+      })
     } else {
       Blank()
     }
@@ -628,91 +662,6 @@ export struct AppShell {
             this.swipeBackStartedInEdge = false;
           })
       )
-    } else if (!this.appState.disclaimerAccepted) {
-      Column() {
-        Scroll() {
-          Column({ space: 16 }) {
-            Text('隐私政策与免责声明')
-              .fontSize(22)
-              .fontWeight(FontWeight.Bold)
-              .fontColor(AppColors.textPrimary)
-            Text('工程计算工具箱 2.0.0')
-              .fontSize(13)
-              .fontColor(AppColors.textSecondary)
-
-            Divider()
-              .strokeWidth(1)
-              .color(AppColors.border)
-
-            Text('隐私政策')
-              .fontSize(17)
-              .fontWeight(FontWeight.Medium)
-              .fontColor(AppColors.textPrimary)
-
-            this.ConsentSection('数据范围',
-              '本应用仅在当前设备保存历史、收藏、最近使用和免责声明确认状态。')
-            this.ConsentSection('作用与存储',
-              '本地数据用于常用工具入口、历史回看和免责声明状态记忆，不会上传到云端。')
-            this.ConsentSection('权限与共享',
-              '当前版本不声明敏感权限，不接入登录、广告、云同步或第三方分析服务。')
-            this.ConsentSection('用户控制',
-              '你可以在历史、收藏和我的页面清理本地数据；数据不在设备之间同步。')
-
-            Divider()
-              .strokeWidth(1)
-              .color(AppColors.border)
-
-            Text('工程免责声明')
-              .fontSize(17)
-              .fontWeight(FontWeight.Medium)
-              .fontColor(AppColors.textPrimary)
-
-            this.ConsentSection('工程参考',
-              '计算结果仅供工程技术参考，不构成最终设计复核、设备选型或投运结论。')
-            this.ConsentSection('使用边界',
-              '正式设计和关键工程决策应结合规范、现场校验、设备资料和专业人员复核。')
-            this.ConsentSection('用户责任',
-              '使用者和所属组织应对输入数据、计算适用性、现场条件和最终工程决策负责。')
-          }
-          .width('100%')
-          .padding(20)
-        }
-        .layoutWeight(1)
-        .scrollBar(BarState.Auto)
-
-        Row({ space: 12 }) {
-          Button('暂不同意')
-            .layoutWeight(1)
-            .height(44)
-            .fontColor(AppColors.brandDark)
-            .backgroundColor(AppColors.surfaceSubtle)
-            .border({ width: 1, color: AppColors.border })
-            .borderRadius(8)
-            .onClick(() => {
-              try {
-                let ctx = getContext(this) as common.UIAbilityContext;
-                ctx.terminateSelf();
-              } catch (e) {
-                console.error('exitApp failed: ' + JSON.stringify(e));
-              }
-            })
-          Button('同意并继续')
-            .layoutWeight(1)
-            .height(44)
-            .fontColor('#FFFFFF')
-            .backgroundColor(AppColors.brand)
-            .border({ width: 1, color: AppColors.brand })
-            .borderRadius(8)
-            .onClick(() => {
-              this.acceptDisclaimer();
-            })
-        }
-        .width('100%')
-        .padding({ left: 20, right: 20, bottom: 16 })
-      }
-      .width('100%')
-      .height('100%')
-      .backgroundColor(AppColors.background)
     } else {
       this.renderTabs()
     }
@@ -728,7 +677,10 @@ export struct AppShell {
             activeToolId: $activeToolId
           })
         }
-        .tabBar('首页')
+        .tabBar(SubTabBarStyle.of('首页').labelStyle({
+          selectedColor: getAppThemeColors(this.activeTheme).brand,
+          unselectedColor: getAppThemeColors(this.activeTheme).textSecondary
+        }))
 
         TabContent() {
           HistoryPage({
@@ -737,7 +689,10 @@ export struct AppShell {
             activeToolId: $activeToolId
           })
         }
-        .tabBar('历史')
+        .tabBar(SubTabBarStyle.of('历史').labelStyle({
+          selectedColor: getAppThemeColors(this.activeTheme).brand,
+          unselectedColor: getAppThemeColors(this.activeTheme).textSecondary
+        }))
 
         TabContent() {
           FavoritesPage({
@@ -746,22 +701,25 @@ export struct AppShell {
             activeToolId: $activeToolId
           })
         }
-        .tabBar('收藏')
+        .tabBar(SubTabBarStyle.of('收藏').labelStyle({
+          selectedColor: getAppThemeColors(this.activeTheme).brand,
+          unselectedColor: getAppThemeColors(this.activeTheme).textSecondary
+        }))
 
         TabContent() {
           ProfilePage({
-            disclaimerAccepted: this.appState.disclaimerAccepted,
             theme: this.activeTheme,
-            onAcceptDisclaimer: () => {
-              this.appState = appStateStore.acceptDisclaimer();
-            },
             onThemeChange: (themeId) => {
               this.appState = appStateStore.setTheme(themeId);
             }
           })
         }
-        .tabBar('我的')
+        .tabBar(SubTabBarStyle.of('我的').labelStyle({
+          selectedColor: getAppThemeColors(this.activeTheme).brand,
+          unselectedColor: getAppThemeColors(this.activeTheme).textSecondary
+        }))
     }
     .backgroundColor(AppColors.background)
+    .barBackgroundColor(getAppThemeColors(this.activeTheme).surface)
   }
 }

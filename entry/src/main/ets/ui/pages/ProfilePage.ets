@@ -9,9 +9,7 @@ import { ActionButton } from '../components/ActionButton';
 
 @Component
 export struct ProfilePage {
-  @Prop disclaimerAccepted: boolean = false;
   @Prop theme: AppThemeId = 'teal';
-  onAcceptDisclaimer: () => void = () => {};
   onThemeChange: (themeId: AppThemeId) => void = () => {};
   @State legalDocument: string = '';
   @State selectedTheme: AppThemeId = 'teal';
@@ -54,32 +52,6 @@ export struct ProfilePage {
           .width('100%')
 
         Column({ space: AppSpacing.md }) {
-          Text('免责声明')
-            .fontSize(17)
-            .fontWeight(FontWeight.Medium)
-            .fontColor(this.colors().textPrimary)
-          Text(
-            '本应用提供工程计算工具，结果仅用于工程分析辅助，不能替代正式设计复核与资质机构审签。'
-            + ' 你应在具备资质的工程决策流程中使用，并对最终设计方案的安全性负责。'
-          )
-            .fontSize(14)
-            .fontColor(this.colors().textSecondary)
-          ActionButton({
-            label: this.disclaimerAccepted ? '已同意免责声明' : '请先同意免责声明',
-            theme: this.selectedTheme,
-            buttonHeight: 40,
-            isEnabled: !this.disclaimerAccepted,
-            onAction: () => this.onAcceptDisclaimer()
-          })
-        }
-        .width('100%')
-        .alignItems(HorizontalAlign.Start)
-        .padding(AppSpacing.lg)
-        .backgroundColor(this.colors().surface)
-        .borderRadius(8)
-        .border({ width: 1, color: this.colors().border })
-
-        Column({ space: AppSpacing.md }) {
           Text('合规与隐私说明')
             .fontSize(17)
             .fontWeight(FontWeight.Medium)
@@ -87,7 +59,7 @@ export struct ProfilePage {
           Text('隐私原则：不上传任何用户计算历史、收藏、最近使用和设备标识；所有数据默认仅本地保存。')
             .fontSize(14)
             .fontColor(this.colors().textSecondary)
-          Text('当前版本：已接入 50 款工程计算工具，提供本地状态持久化（历史、收藏、最近使用、免责声明）。')
+          Text('当前版本：已接入 56 款工程计算工具，历史、收藏和最近使用仅保存在本机。平台托管隐私声明可在系统入口查看。')
             .fontSize(14)
             .fontColor(this.colors().textSecondary)
           Row({ space: AppSpacing.md }) {
@@ -117,7 +89,7 @@ export struct ProfilePage {
             .fontSize(17)
             .fontWeight(FontWeight.Medium)
             .fontColor(this.colors().textPrimary)
-          Text('可选青绿浅色、莓紫灰（#A51482）和夜间模式；选择后立即生效并保存在本机。')
+          Text('默认使用工业蓝浅色主题，也可选择莓紫灰或夜间模式；选择后立即生效并保存在本机。')
             .fontSize(14)
             .fontColor(this.colors().textSecondary)
           Row({ space: AppSpacing.sm }) {

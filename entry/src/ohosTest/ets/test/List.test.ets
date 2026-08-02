@@ -1,3 +1,4 @@
+import gasConditionTest from '../domain/shared/gas_condition/GasCondition.test';
 import chokedFlowTest from '../domain/tools/choked_flow/ChokedFlow.test';
 import condensateLoadTest from '../domain/tools/condensate_load/CondensateLoad.test';
 import concentrationConverterTest from '../domain/tools/concentration_converter/ConcentrationConverter.test';
@@ -9,6 +10,7 @@ import fanPowerTest from '../domain/tools/fan_power/FanPower.test';
 import finTubeHtTest from '../domain/tools/fin_tube_ht/FinTubeHt.test';
 import fittingResistanceTest from '../domain/tools/fitting_resistance/FittingResistance.test';
 import gasDensityTest from '../domain/tools/gas_density/GasDensity.test';
+import gasReducerPressureDropTest from '../domain/tools/gas_reducer_pressure_drop/GasReducerPressureDrop.test';
 import gravityFlowTest from '../domain/tools/gravity_flow/GravityFlow.test';
 import headPressureTest from '../domain/tools/head_pressure/HeadPressure.test';
 import heatConductionTest from '../domain/tools/heat_conduction/HeatConduction.test';
@@ -56,6 +58,7 @@ import waterHammerTest from '../domain/tools/water_hammer/WaterHammer.test';
 import themeTokensTest from '../ui/theme/Tokens.test';
 
 export default function testsuite() {
+  gasConditionTest();
   chokedFlowTest();
   condensateLoadTest();
   concentrationConverterTest();
@@ -67,6 +70,7 @@ export default function testsuite() {
   finTubeHtTest();
   fittingResistanceTest();
   gasDensityTest();
+  gasReducerPressureDropTest();
   gravityFlowTest();
   headPressureTest();
   heatConductionTest();

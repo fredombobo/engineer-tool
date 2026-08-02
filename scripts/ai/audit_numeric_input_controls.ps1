@@ -19,8 +19,8 @@ Get-ChildItem -LiteralPath $pages -Filter '*Page.ets' | ForEach-Object {
   $content = Get-Content -Raw -LiteralPath $_.FullName
   $genericActual += [regex]::Matches($content, $genericPattern).Count
 }
-if ($genericActual -ne 48) {
-  throw "Expected 48 generic numeric input controls, found $genericActual"
+if ($genericActual -ne 49) {
+  throw "Expected 49 generic numeric input controls, found $genericActual"
 }
 
 Assert-MatchCount $component 'TextInput\(\{ text: this\.valueText, placeholder: .+? \}\)\s*\.type\(InputType\.NUMBER_DECIMAL\)' 1 'UnitInput'
@@ -28,7 +28,7 @@ Assert-MatchCount (Join-Path $pages 'HeadPressurePage.ets') 'TextInput\(\{ text:
 Assert-MatchCount (Join-Path $pages 'PipeDiameterPage.ets') 'TextInput\(\{ text: this\.(flowText|diameterText|velocityText), placeholder: .+? \}\)\s*\.type\(InputType\.NUMBER_DECIMAL\)' 3 'PipeDiameterPage'
 Assert-MatchCount (Join-Path $pages 'ReynoldsNumberPage.ets') 'TextInput\(\{ text: valueText, placeholder: unit \}\)\s*\.type\(InputType\.NUMBER_DECIMAL\)' 1 'ReynoldsNumberPage shared decimal builder'
 Assert-MatchCount (Join-Path $pages 'StandardDNPage.ets') 'TextInput\(\{ text: this\.(calculatedIdText|flowText), placeholder: .+? \}\)\s*\.type\(InputType\.NUMBER_DECIMAL\)' 2 'StandardDNPage'
-Assert-MatchCount (Join-Path $pages 'FittingResistancePage.ets') 'TextInput\(\{ text: quantityText, placeholder: .+? \}\)\s*\.type\(InputType\.Number\)' 1 'FittingResistancePage'
+Assert-MatchCount (Join-Path $pages 'FittingResistancePage.ets') 'TextInput\(\{ text: (?:this\.)?quantityText, placeholder: .+? \}\)\s*\.type\(InputType\.Number\)' 1 'FittingResistancePage'
 
 $steamDecimalPattern = 'TextInput\(\{ text: valueText, placeholder: unit \}\)\s*\.type\(InputType\.NUMBER_DECIMAL\)'
 @('SaturatedSteamPage.ets', 'SuperheatedSteamPage.ets', 'SteamConsumptionPage.ets', 'CondensateLoadPage.ets') | ForEach-Object {
@@ -58,4 +58,4 @@ foreach ($stylePattern in @(
   }
 }
 
-Write-Output "numeric input control audit passed: 61 numeric controls, $textInputCount themed text inputs, $selectCount themed selects"
+Write-Output "numeric input control audit passed: $genericActual generic numeric controls, $textInputCount themed text inputs, $selectCount themed selects"

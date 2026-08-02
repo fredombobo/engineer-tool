@@ -1,8 +1,17 @@
+param(
+  [switch]$StrictRelease,
+  [string]$SignedAppPath = '',
+  [string]$HapSignToolPath = '',
+  [string]$JavaPath = ''
+)
+
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 $items = New-Object System.Collections.Generic.List[object]
+$releaseVerifierPath = Join-Path $PSScriptRoot 'HarmonyReleaseVerifier.ps1'
+. $releaseVerifierPath
 
 Add-Type -AssemblyName System.Drawing
 Add-Type -AssemblyName System.Security
@@ -104,92 +113,6 @@ function Get-SigningConfigProfilePath {
   return $null
 }
 
-function Test-ReleaseProfileMatch {
-  param(
-    [Parameter(Mandatory=$true)] [string]$ProfilePath,
-    [Parameter(Mandatory=$true)] [string]$ExpectedBundleName,
-    [Parameter(Mandatory=$true)] [string]$ExpectedVersionName,
-    [Parameter(Mandatory=$true)] [int]$ExpectedVersionCode
-  )
-  try {
-    $cms = [System.Security.Cryptography.Pkcs.SignedCms]::new()
-    $cms.Decode([System.IO.File]::ReadAllBytes($ProfilePath))
-    $profile = [System.Text.Encoding]::UTF8.GetString($cms.ContentInfo.Content) | ConvertFrom-Json
-
-    if ($profile.type -ne 'release') {
-      return [pscustomobject]@{
-        status = 'FAIL'
-        summary = "type=$($profile.type)"
-        evidence = $ProfilePath
-        nextAction = 'replace with a release AGC profile (.p7b)'
-      }
-    }
-
-    if ((Safe-GetProperty -Obj $profile -Name 'app-distribution-type') -ne 'app_gallery') {
-      return [pscustomobject]@{
-        status = 'FAIL'
-        summary = "app-distribution-type=$((Safe-GetProperty -Obj $profile -Name 'app-distribution-type') -join ',')"
-        evidence = $ProfilePath
-        nextAction = 'use an AppGallery distribution profile'
-      }
-    }
-
-    $bundleName = Safe-GetProperty -Obj $profile.'bundle-info' -Name 'bundle-name'
-    if ($bundleName -ne $ExpectedBundleName) {
-      return [pscustomobject]@{
-        status = 'FAIL'
-        summary = "bundle-name=$bundleName"
-        evidence = "expected $ExpectedBundleName"
-        nextAction = 'download matching profile from AGC'
-      }
-    }
-
-    if ($profile.'version-name' -ne $ExpectedVersionName) {
-      return [pscustomobject]@{
-        status = 'FAIL'
-        summary = "version-name=$($profile.'version-name')"
-        evidence = "expected $ExpectedVersionName"
-        nextAction = 'align project version or download matching profile'
-      }
-    }
-
-    if ([int]$profile.'version-code' -ne $ExpectedVersionCode) {
-      return [pscustomobject]@{
-        status = 'FAIL'
-        summary = "version-code=$($profile.'version-code')"
-        evidence = "expected $ExpectedVersionCode"
-        nextAction = 'align project version or download matching profile'
-      }
-    }
-
-    $notBefore = [DateTimeOffset]::FromUnixTimeSeconds([int64]$profile.validity.'not-before')
-    $notAfter = [DateTimeOffset]::FromUnixTimeSeconds([int64]$profile.validity.'not-after')
-    $now = [DateTimeOffset]::Now
-    if ($now -lt $notBefore -or $now -gt $notAfter) {
-      return [pscustomobject]@{
-        status = 'FAIL'
-        summary = "$($notBefore.ToString('yyyy-MM-dd HH:mm:ss zzz')) to $($notAfter.ToString('yyyy-MM-dd HH:mm:ss zzz'))"
-        evidence = $ProfilePath
-        nextAction = 'download valid AGC release profile'
-      }
-    }
-
-    return [pscustomobject]@{
-      status = 'PASS'
-      summary = 'release app_gallery profile valid'
-      evidence = $ProfilePath
-      nextAction = 'add local matching keystore/private key to complete signing'
-    }
-  } catch {
-    return [pscustomobject]@{
-      status = 'FAIL'
-      summary = $_.Exception.Message
-      evidence = $ProfilePath
-      nextAction = 'use a valid AGC release profile (.p7b)'
-    }
-  }
-}
-
 $appJsonPath = Join-Path $root 'AppScope\app.json5'
 $stringsPath = Join-Path $root 'entry\src\main\resources\base\element\string.json'
 $moduleJsonPath = Join-Path $root 'entry\src\main\module.json5'
@@ -198,7 +121,7 @@ $featuresPath = Join-Path $root 'docs\harness\FEATURES.json'
 $hapPath = Join-Path $root 'entry\build\default\outputs\default\entry-default-unsigned.hap'
 $signedHapPath = Join-Path $root 'entry\build\default\outputs\default\entry-default-signed.hap'
 $iconDir = Join-Path $root 'assets\appgallery\icons'
-$screenshotDir = Join-Path $root 'assets\appgallery\screenshots'
+$screenshotDir = Join-Path $root 'assets\appgallery\screenshots\upload-ready-2.1.0-industrial-blue-1080x1920'
 $officialSourcesPath = Join-Path $root 'docs\release\appgallery\OFFICIAL_SOURCES.md'
 $storeListingPath = Join-Path $root 'docs\release\appgallery\STORE_LISTING.zh-CN.md'
 $privacyPath = Join-Path $root 'docs\release\appgallery\PRIVACY_POLICY_DRAFT.md'
@@ -227,6 +150,7 @@ $expectedToolIds = @(
   'reynolds-number',
   'velocity-reference',
   'pipe-pressure-drop',
+  'gas-reducer-pressure-drop',
   'fitting-resistance',
   'gravity-flow',
   'hydraulic-gradient',
@@ -324,11 +248,11 @@ foreach ($feature in $features.features) {
 $allowedExtraFeatureIds = @('tool-module-collapse-ui-v1')
 $cleanExtraFeatureIds = @($extraFeatureIds | Where-Object { $_ -notin $allowedExtraFeatureIds })
 
-if ($implementedToolFeatureCount -eq 55 -and $missingFeatureIds.Count -eq 0 -and $cleanExtraFeatureIds.Count -eq 0) {
+if ($implementedToolFeatureCount -eq 56 -and $missingFeatureIds.Count -eq 0 -and $cleanExtraFeatureIds.Count -eq 0) {
   Add-Check 'PASS' 'tool coverage' "$implementedToolFeatureCount locally closed tool features" 'run emulator/device UI smoke'
 } else {
   $coverageDetails = "implemented=$implementedToolFeatureCount, missing=$($missingFeatureIds.Count), extra=$($cleanExtraFeatureIds.Count)"
-  Add-Check 'FAIL' 'tool coverage' $coverageDetails ('mark only tool features as locally-closed or implemented-skeleton; ensure expected 55 tool features are implemented')
+  Add-Check 'FAIL' 'tool coverage' $coverageDetails ('mark only tool features as locally-closed or implemented-skeleton; ensure expected 56 tool features are implemented')
 }
 
 $iconSpecs = @(
@@ -360,10 +284,18 @@ if (Test-Path -LiteralPath $screenshotDir) {
     $_.Extension.ToLowerInvariant() -in @('.png', '.jpg', '.jpeg')
   })
 }
-if ($screenshots.Count -ge 4) {
-  Add-Check 'PASS' 'screenshots' "$($screenshots.Count) screenshots" 'check device type, size, and content against official spec'
+if ($screenshots.Count -ge 3 -and $screenshots.Count -le 5) {
+  $invalidScreenshots = @($screenshots | Where-Object {
+    $size = Get-ImageSize $_.FullName
+    $size.width -ne 1080 -or $size.height -ne 1920
+  })
+  if ($invalidScreenshots.Count -eq 0) {
+    Add-Check 'PASS' '2.1.0 industrial-blue screenshots' "$($screenshots.Count) screenshots at 1080x1920" 'visually confirm the images come from the final signed 2.1.0 package'
+  } else {
+    Add-Check 'FAIL' '2.1.0 industrial-blue screenshots' "$($invalidScreenshots.Count) image(s) are not 1080x1920" 'recapture or resize without distortion'
+  }
 } else {
-  Add-Check 'FAIL' 'screenshots' "$($screenshots.Count) screenshots" 'capture at least 4 real screenshots from Previewer, emulator, or device'
+  Add-Check 'FAIL' '2.1.0 industrial-blue screenshots' "$($screenshots.Count) screenshots" 'capture 3 to 5 real 1080x1920 screenshots from the final 2.1.0 package'
 }
 
 if (Test-Path -LiteralPath $smokeResultsPath) {
@@ -372,7 +304,7 @@ if (Test-Path -LiteralPath $smokeResultsPath) {
   if ($latestStatus.Success -and $latestStatus.Groups[1].Value.Trim().TrimEnd('.').ToLowerInvariant() -eq 'passed') {
     Add-Check 'PASS' 'runtime smoke evidence' $smokeResultsPath 'keep screenshots and notes with release artifacts'
   } else {
-    Add-Check 'FAIL' 'runtime smoke evidence' 'not passed' 'run the 4 steam tools first, then all 55 tools on Previewer/emulator/device'
+    Add-Check 'FAIL' 'runtime smoke evidence' 'not passed' 'run the reviewer interaction matrix, then all 56 tools on a HarmonyOS 6.1 API 23/24 device'
   }
 } else {
   Add-Check 'FAIL' 'runtime smoke evidence' $smokeResultsPath 'record real smoke results'
@@ -385,7 +317,7 @@ if ($buildProfile.PSObject.Properties.Name -contains 'app' -and
 }
 
 if ($signingConfigs.Count -eq 0) {
-  Add-Check 'FAIL' 'release signing config' 'signingConfigs is empty' 'configure AGC release signing profile and local keystore/private key'
+  Add-Check 'WARN' 'release signing config' 'signing material is externalized from source control' 'bind the AGC release profile and local keystore in DevEco/CI only when producing the upload package'
   } else {
     $hasReleaseProfile = $false
     foreach ($config in $signingConfigs) {
@@ -402,7 +334,7 @@ if ($signingConfigs.Count -eq 0) {
       Add-Check 'WARN' "release signing config ($configName)" "profile not found: $configProfilePath" 'copy profile from AGC to local secure path and update build-profile.json5'
       continue
     }
-    $result = Test-ReleaseProfileMatch -ProfilePath $configProfilePath -ExpectedBundleName $appJson.app.bundleName -ExpectedVersionName $appJson.app.versionName -ExpectedVersionCode $appJson.app.versionCode
+    $result = Test-ReleaseProfileMatch -ProfilePath $configProfilePath -ExpectedBundleName $appJson.app.bundleName
     if ($result.status -eq 'PASS') {
       Add-Check 'PASS' ("release signing config ($configName)") $result.evidence $result.nextAction
       $hasReleaseProfile = $true
@@ -417,12 +349,49 @@ if ($signingConfigs.Count -eq 0) {
   }
 }
 
-if (Test-Path -LiteralPath $signedHapPath) {
-  Add-Check 'PASS' 'package artifact' $signedHapPath 'generate and retain a release-signed artifact in CI/CD'
+if ($StrictRelease) {
+  if ([string]::IsNullOrWhiteSpace($SignedAppPath)) {
+    Add-Check 'FAIL' 'signed APP verification' 'no -SignedAppPath was supplied' `
+      'pass the exact formal release-signed .app path; an unsigned or signed HAP is not an AppGallery upload package'
+  } else {
+    $resolvedHapSignToolPath = Resolve-HapSignToolPath -RequestedPath $HapSignToolPath
+    $resolvedJavaPath = Resolve-HarmonyJavaPath -RequestedPath $JavaPath
+    if ($null -eq $resolvedHapSignToolPath) {
+      Add-Check 'FAIL' 'signed APP verification' 'hap-sign-tool is unavailable' `
+        'install DevEco signing tools or pass -HapSignToolPath explicitly'
+    } elseif ($null -eq $resolvedJavaPath) {
+      Add-Check 'FAIL' 'signed APP verification' 'Java runtime for hap-sign-tool is unavailable' `
+        'install DevEco Studio JBR or pass -JavaPath explicitly'
+    } else {
+      $signedAppResult = Test-HarmonySignedApp -SignedAppPath $SignedAppPath `
+        -ExpectedBundleName $appJson.app.bundleName -ExpectedVersionName $appJson.app.versionName `
+        -ExpectedVersionCode $appJson.app.versionCode -HapSignToolPath $resolvedHapSignToolPath `
+        -JavaPath $resolvedJavaPath
+      Add-Check $signedAppResult.status 'signed APP verification' $signedAppResult.summary $signedAppResult.nextAction
+    }
+  }
+} elseif (-not [string]::IsNullOrWhiteSpace($SignedAppPath)) {
+  $resolvedHapSignToolPath = Resolve-HapSignToolPath -RequestedPath $HapSignToolPath
+  $resolvedJavaPath = Resolve-HarmonyJavaPath -RequestedPath $JavaPath
+  if (($null -eq $resolvedHapSignToolPath) -or ($null -eq $resolvedJavaPath)) {
+    Add-Check 'FAIL' 'signed APP verification' 'verification tools are unavailable for the supplied APP' `
+      'install DevEco signing tools or pass -HapSignToolPath and -JavaPath explicitly'
+  } else {
+    $signedAppResult = Test-HarmonySignedApp -SignedAppPath $SignedAppPath `
+      -ExpectedBundleName $appJson.app.bundleName -ExpectedVersionName $appJson.app.versionName `
+      -ExpectedVersionCode $appJson.app.versionCode -HapSignToolPath $resolvedHapSignToolPath `
+      -JavaPath $resolvedJavaPath
+    Add-Check $signedAppResult.status 'signed APP verification' $signedAppResult.summary $signedAppResult.nextAction
+  }
+} elseif (Test-Path -LiteralPath $signedHapPath) {
+  Add-Check 'WARN' 'package artifact' $signedHapPath `
+    'a signed HAP is useful for development, but strict release requires a verified formal .app'
 } elseif (Test-Path -LiteralPath $hapPath) {
-  Add-Check 'WARN' 'package artifact' $hapPath 'unsigned HAP proves build only; upload requires release-signed APP/HAP'
+  Add-Check 'WARN' 'package artifact' $hapPath `
+    'unsigned HAP proves build only; strict release requires a verified formal .app'
 } else {
-  Add-Check 'FAIL' 'package artifact' $hapPath 'run bash scripts/ai/check.sh'
+  Add-Check 'WARN' 'package artifact' 'no local package artifact' `
+    'build for development, or use -StrictRelease -SignedAppPath for the final submission gate'
 }
 
 if (Test-Path -LiteralPath $privacyPath) {
@@ -482,7 +451,7 @@ foreach ($candidate in $hdcCandidates) {
 if ($null -ne $hdcPath) {
   $targets = & $hdcPath list targets
   if (($targets -join '').Trim() -eq '[Empty]') {
-    Add-Check 'FAIL' 'Previewer/emulator/device smoke' '[Empty]' 'start DevEco Previewer, emulator, or connect device; then smoke all 55 tools'
+    Add-Check 'FAIL' 'Previewer/emulator/device smoke' '[Empty]' 'start DevEco Previewer, emulator, or connect device; then smoke all 56 tools'
   } else {
     Add-Check 'PASS' 'Previewer/emulator/device smoke' ($targets -join ', ') 'install and run HAP, save screenshots and smoke evidence'
   }

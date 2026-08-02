@@ -120,6 +120,62 @@ run_legal_document_audit() {
 
 run_legal_document_audit
 
+run_appgallery_review_fix_audit() {
+  local windows_root="$ROOT"
+  if command -v wslpath >/dev/null 2>&1; then
+    windows_root="$(wslpath -w "$ROOT")"
+  elif command -v cygpath >/dev/null 2>&1; then
+    windows_root="$(cygpath -w "$ROOT")"
+  fi
+
+  if command -v powershell.exe >/dev/null 2>&1; then
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$windows_root\scripts\ai\audit_appgallery_review_fixes.ps1"
+    return
+  fi
+
+  if command -v powershell >/dev/null 2>&1; then
+    powershell -NoProfile -ExecutionPolicy Bypass -File "$ROOT/scripts/ai/audit_appgallery_review_fixes.ps1"
+    return
+  fi
+
+  if command -v pwsh >/dev/null 2>&1; then
+    pwsh -NoProfile -ExecutionPolicy Bypass -File "$ROOT/scripts/ai/audit_appgallery_review_fixes.ps1"
+    return
+  fi
+
+  echo "AppGallery review fix audit skipped: PowerShell not found"
+}
+
+run_appgallery_review_fix_audit
+
+run_profile_schema_version_audit() {
+  local windows_root="$ROOT"
+  if command -v wslpath >/dev/null 2>&1; then
+    windows_root="$(wslpath -w "$ROOT")"
+  elif command -v cygpath >/dev/null 2>&1; then
+    windows_root="$(cygpath -w "$ROOT")"
+  fi
+
+  if command -v powershell.exe >/dev/null 2>&1; then
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$windows_root\scripts\ai\audit_profile_schema_version.ps1"
+    return
+  fi
+
+  if command -v powershell >/dev/null 2>&1; then
+    powershell -NoProfile -ExecutionPolicy Bypass -File "$ROOT/scripts/ai/audit_profile_schema_version.ps1"
+    return
+  fi
+
+  if command -v pwsh >/dev/null 2>&1; then
+    pwsh -NoProfile -ExecutionPolicy Bypass -File "$ROOT/scripts/ai/audit_profile_schema_version.ps1"
+    return
+  fi
+
+  echo "Profile schema-version audit skipped: PowerShell not found"
+}
+
+run_profile_schema_version_audit
+
 run_numeric_input_audit() {
   local windows_root="$ROOT"
   if command -v wslpath >/dev/null 2>&1; then
@@ -795,6 +851,18 @@ run_pipe_thermal_expansion_contract_audit() {
 }
 
 run_pipe_thermal_expansion_contract_audit
+
+run_gas_reducer_pressure_drop_contract_audit() {
+  local windows_root="$ROOT"
+  if command -v wslpath >/dev/null 2>&1; then windows_root="$(wslpath -w "$ROOT")"; fi
+  if command -v cygpath >/dev/null 2>&1; then windows_root="$(cygpath -w "$ROOT")"; fi
+  if command -v powershell.exe >/dev/null 2>&1; then powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$windows_root\scripts\ai\audit_gas_reducer_pressure_drop_contract.ps1"; return; fi
+  if command -v powershell >/dev/null 2>&1; then powershell -NoProfile -ExecutionPolicy Bypass -File "$ROOT/scripts/ai/audit_gas_reducer_pressure_drop_contract.ps1"; return; fi
+  if command -v pwsh >/dev/null 2>&1; then pwsh -NoProfile -ExecutionPolicy Bypass -File "$ROOT/scripts/ai/audit_gas_reducer_pressure_drop_contract.ps1"; return; fi
+  echo "gas-reducer-pressure-drop contract audit skipped: PowerShell not found"
+}
+
+run_gas_reducer_pressure_drop_contract_audit
 
 run_humid_air_properties_contract_audit() {
   local windows_root="$ROOT"

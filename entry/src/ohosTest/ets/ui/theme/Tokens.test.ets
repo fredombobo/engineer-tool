@@ -12,12 +12,12 @@ export default function themeTokensTest() {
 
     it('applies the night theme and restores the default theme', 0, () => {
       applyAppTheme('night');
-      expect(AppColors.brand).assertEqual('#14B8A6');
+      expect(AppColors.brand).assertEqual('#5B8FE8');
       expect(AppColors.background).assertEqual('#101417');
       expect(AppColors.textPrimary).assertEqual('#F1F5F9');
 
       applyAppTheme('teal');
-      expect(AppColors.brand).assertEqual('#0F766E');
+      expect(AppColors.brand).assertEqual('#2457A6');
       expect(AppColors.background).assertEqual('#F6F8FA');
     });
   });

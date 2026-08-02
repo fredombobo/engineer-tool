@@ -23,8 +23,67 @@ import { appStateStore } from '../../storage/AppStateStore';
 import { FormulaTrace } from '../components/FormulaTrace';
 import { ResultCard } from '../components/ResultCard';
 import { selectOption } from '../components/SelectOptions';
+import { StateToggleButton } from '../components/StateToggleButton';
 import { WarningBanner } from '../components/WarningBanner';
 import { AppColors, AppSpacing, getSelectArrowModifier } from '../theme/Tokens';
+
+@Component
+struct FittingRowEditor {
+  @Prop title: string = '';
+  @Prop selectedIndex: number = 0;
+  @Prop quantityText: string = '';
+  @Prop isEnabled: boolean = false;
+  onSelect: (index: number) => void = () => {};
+  onQuantityChange: (value: string) => void = () => {};
+  onToggle: () => void = () => {};
+
+  private optionLabel(): string {
+    const options = getFittingOptions();
+    const selected = options[this.selectedIndex];
+    const option = selected ? selected : options[0];
+    return `${option.name}  K=${option.kValue}, Le/D=${option.leOverD}`;
+  }
+
+  build() {
+    Column({ space: AppSpacing.sm }) {
+      Row({ space: AppSpacing.sm }) {
+        Text(this.title)
+          .fontSize(14)
+          .fontColor(AppColors.textPrimary)
+          .width(58)
+        StateToggleButton({
+          isEnabled: this.isEnabled,
+          onToggle: () => this.onToggle()
+        })
+        TextInput({ text: this.quantityText, placeholder: '数量' })
+          .type(InputType.Number)
+          .height(36)
+          .width(72)
+          .fontColor(AppColors.textPrimary)
+          .placeholderColor(AppColors.textTertiary)
+          .onChange((value: string) => this.onQuantityChange(value))
+      }
+      .width('100%')
+
+      Select(getFittingOptions().map((item: FittingOption) => selectOption(`${item.name}  K=${item.kValue}, Le/D=${item.leOverD}`)))
+        .selected(this.selectedIndex)
+        .value(this.optionLabel())
+        .fontColor(AppColors.textPrimary)
+        .selectedOptionFontColor(AppColors.textPrimary)
+        .optionFontColor(AppColors.textPrimary)
+        .selectedOptionBgColor(AppColors.accentSurface)
+        .optionBgColor(AppColors.surface)
+        .menuBackgroundColor(AppColors.surface)
+        .arrowModifier(getSelectArrowModifier())
+        .onSelect((index: number) => this.onSelect(index))
+        .width('100%')
+    }
+    .width('100%')
+    .padding(AppSpacing.md)
+    .backgroundColor(AppColors.background)
+    .borderRadius(8)
+  }
+}
 
 @Component
 export struct FittingResistancePage {
@@ -86,11 +145,6 @@ export struct FittingResistancePage {
     const options = getFittingOptions();
     const selected = options[index];
     return selected ? selected : options[0];
-  }
-
-  private optionLabel(index: number): string {
-    const option = this.optionAt(index);
-    return `${option.name}  K=${option.kValue}, Le/D=${option.leOverD}`;
   }
 
   private clearResult(): void {
@@ -182,18 +236,24 @@ export struct FittingResistancePage {
             .fontWeight(FontWeight.Medium)
             .fontColor(AppColors.textPrimary)
 
-          this.fittingRow('管件 1', this.typeIndex1, this.quantity1Text, this.enabled1,
-            (index: number) => { this.typeIndex1 = index; this.clearResult(); },
-            (value: string) => { this.quantity1Text = value; this.clearResult(); },
-            () => { this.enabled1 = !this.enabled1; this.clearResult(); })
-          this.fittingRow('管件 2', this.typeIndex2, this.quantity2Text, this.enabled2,
-            (index: number) => { this.typeIndex2 = index; this.clearResult(); },
-            (value: string) => { this.quantity2Text = value; this.clearResult(); },
-            () => { this.enabled2 = !this.enabled2; this.clearResult(); })
-          this.fittingRow('管件 3', this.typeIndex3, this.quantity3Text, this.enabled3,
-            (index: number) => { this.typeIndex3 = index; this.clearResult(); },
-            (value: string) => { this.quantity3Text = value; this.clearResult(); },
-            () => { this.enabled3 = !this.enabled3; this.clearResult(); })
+          FittingRowEditor({
+            title: '管件 1', selectedIndex: this.typeIndex1, quantityText: this.quantity1Text, isEnabled: this.enabled1,
+            onSelect: (index: number) => { this.typeIndex1 = index; this.clearResult(); },
+            onQuantityChange: (value: string) => { this.quantity1Text = value; this.clearResult(); },
+            onToggle: () => { this.enabled1 = !this.enabled1; this.clearResult(); }
+          })
+          FittingRowEditor({
+            title: '管件 2', selectedIndex: this.typeIndex2, quantityText: this.quantity2Text, isEnabled: this.enabled2,
+            onSelect: (index: number) => { this.typeIndex2 = index; this.clearResult(); },
+            onQuantityChange: (value: string) => { this.quantity2Text = value; this.clearResult(); },
+            onToggle: () => { this.enabled2 = !this.enabled2; this.clearResult(); }
+          })
+          FittingRowEditor({
+            title: '管件 3', selectedIndex: this.typeIndex3, quantityText: this.quantity3Text, isEnabled: this.enabled3,
+            onSelect: (index: number) => { this.typeIndex3 = index; this.clearResult(); },
+            onQuantityChange: (value: string) => { this.quantity3Text = value; this.clearResult(); },
+            onToggle: () => { this.enabled3 = !this.enabled3; this.clearResult(); }
+          })
 
           if (this.firstErrorFor('fittings').length > 0) {
             Text(this.firstErrorFor('fittings'))
@@ -215,14 +275,13 @@ export struct FittingResistancePage {
               .fontWeight(FontWeight.Medium)
               .fontColor(AppColors.textPrimary)
             Blank()
-            Button(this.useHydraulic ? '启用' : '停用')
-              .height(32)
-              .backgroundColor(this.useHydraulic ? AppColors.brand : AppColors.surfaceSubtle)
-              .fontColor(this.useHydraulic ? '#FFFFFF' : AppColors.textPrimary)
-              .onClick(() => {
+            StateToggleButton({
+              isEnabled: this.useHydraulic,
+              onToggle: () => {
                 this.useHydraulic = !this.useHydraulic;
                 this.clearResult();
-              })
+              }
+            })
           }
           .width('100%')
 
@@ -270,51 +329,6 @@ export struct FittingResistancePage {
     .height('100%')
     .align(Alignment.TopStart)
     .backgroundColor(AppColors.background)
-  }
-
-  @Builder
-  private fittingRow(title: string, selectedIndex: number, quantityText: string, enabled: boolean, onSelect: (index: number) => void, onQuantityChange: (value: string) => void, onToggle: () => void) {
-    Column({ space: AppSpacing.sm }) {
-      Row({ space: AppSpacing.sm }) {
-        Text(title)
-          .fontSize(14)
-          .fontColor(AppColors.textPrimary)
-          .width(58)
-        Button(enabled ? '启用' : '停用')
-          .height(34)
-          .width(60)
-          .backgroundColor(enabled ? AppColors.brand : AppColors.surfaceSubtle)
-          .fontColor(enabled ? '#FFFFFF' : AppColors.textPrimary)
-          .onClick(onToggle)
-        TextInput({ text: quantityText, placeholder: '数量' })
-          .type(InputType.Number)
-          .height(36)
-          .width(72)
-          .fontColor(AppColors.textPrimary)
-          .placeholderColor(AppColors.textTertiary)
-          .onChange(onQuantityChange)
-      }
-      .width('100%')
-
-      Select(getFittingOptions().map((item: FittingOption) => selectOption(`${item.name}  K=${item.kValue}, Le/D=${item.leOverD}`)))
-        .selected(selectedIndex)
-        .value(this.optionLabel(selectedIndex))
-        .fontColor(AppColors.textPrimary)
-        .selectedOptionFontColor(AppColors.textPrimary)
-        .optionFontColor(AppColors.textPrimary)
-        .selectedOptionBgColor(AppColors.accentSurface)
-        .optionBgColor(AppColors.surface)
-        .menuBackgroundColor(AppColors.surface)
-        .arrowModifier(getSelectArrowModifier())
-        .onSelect((index: number) => {
-          onSelect(index);
-        })
-        .width('100%')
-    }
-    .width('100%')
-    .padding(AppSpacing.md)
-    .backgroundColor(AppColors.background)
-    .borderRadius(8)
   }
 
   @Builder

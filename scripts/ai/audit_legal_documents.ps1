@@ -49,20 +49,25 @@ foreach ($requirement in $legalRequirements) {
   }
 }
 
-$initialConsentRequirements = @(
-  'LegalDocumentPage',
+$forbiddenCustomConsent = @(
+  'else if (!this.appState.disclaimerAccepted)',
   'showInitialPrivacyPolicy',
-  "documentType: 'privacy'"
+  'acceptDisclaimer()'
 )
 
-foreach ($requirement in $initialConsentRequirements) {
-  if (-not $appShellText.Contains($requirement)) {
-    throw "AppShell missing initial privacy policy requirement: $requirement"
+foreach ($forbidden in $forbiddenCustomConsent) {
+  if ($appShellText.Contains($forbidden)) {
+    throw "AppShell still contains a custom first-launch consent gate: $forbidden"
   }
+}
+
+if (-not $appShellText.Contains('this.renderTabs()')) {
+  throw 'AppShell must enter the main tabs directly after the platform-hosted privacy flow'
 }
 
 $themeAwareTabRequirements = @(
   'SubTabBarStyle.of(',
+  '.labelStyle({',
   'selectedColor: getAppThemeColors(this.activeTheme).brand',
   'unselectedColor: getAppThemeColors(this.activeTheme).textSecondary',
   '.barBackgroundColor(getAppThemeColors(this.activeTheme).surface)'
@@ -78,4 +83,4 @@ if ([regex]::Matches($appShellText, [regex]::Escape('SubTabBarStyle.of(')).Count
   throw 'AppShell must define exactly four theme-aware bottom tab styles'
 }
 
-Write-Output 'legal document audit passed: policy entry points and theme-aware bottom tabs present'
+Write-Output 'legal document audit passed: in-app policy entries retained without a duplicate first-launch consent gate'

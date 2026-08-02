@@ -1,24 +1,8 @@
 {
   "app": {
-    "signingConfigs": [
-      {
-        "name": "release",
-        "type": "HarmonyOS",
-        "material": {
-          "storeFile": "D:\\Codex\\hongqiao-gym-plan-harmony\\signing\\shangqi-renlian-harmony-release.p12",
-          "storePassword": "000000500B364A544CAF8F840C68310EE1C1E1FAC4ED8BC823B2D765878CD91607C4FC493DF81976149CCAEF6DBE8FF64D39435FB663DAE1606F1C94B5396B33F64197BF05238AEA2E5955F00127131BB319D1E6787E9C0B774BB51EB349FE6A",
-          "keyAlias": "shangqi-renlian-harmony",
-          "keyPassword": "00000050EC9A87EF76320DA02311AAD83B0139964D3024BB6D76D618B761BB275EBCE00A755E804E75DFEB22B96FB4643B011847BACE4519F6AC1C458BF525FEB5719C5254F1D08C0439EF82D7DACB4B8A732308F71D2581051A64E1C9A0A296",
-          "signAlg": "SHA256withECDSA",
-          "profile": "C:\\Users\\13818\\Downloads\\工程常用大工具包BRelease.p7b",
-          "certpath": "D:\\Codex\\hongqiao-gym-plan-harmony\\signing\\harmony-release-certificate.cer"
-        }
-      }
-    ],
     "products": [
       {
         "name": "default",
-        "signingConfig": "release",
         "compatibleSdkVersion": "6.1.0(23)",
         "targetSdkVersion": "6.1.0(23)",
         "runtimeOS": "HarmonyOS"

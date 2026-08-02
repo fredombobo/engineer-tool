@@ -4,7 +4,6 @@ import preferences from '@ohos.data.preferences';
 import common from '@ohos.app.ability.common';
 
 export interface AppStateSnapshot {
-  disclaimerAccepted: boolean;
   theme: AppThemeId;
   recentTools: string[];
   favoriteTools: string[];
@@ -21,7 +20,6 @@ export class AppStateStore {
   private listeners: AppStateListener[] = [];
 
   private state: AppStateSnapshot = {
-    disclaimerAccepted: false,
     theme: 'teal',
     recentTools: [],
     favoriteTools: [],
@@ -35,7 +33,6 @@ export class AppStateStore {
       if (typeof raw === 'string' && raw.length > 0) {
         const parsed = JSON.parse(raw) as AppStateSnapshot;
         this.state = {
-          disclaimerAccepted: !!parsed.disclaimerAccepted,
           theme: this.normalizeTheme(parsed.theme),
           recentTools: Array.isArray(parsed.recentTools) ? parsed.recentTools.slice(0, MAX_RECENT_TOOLS) : [],
           favoriteTools: Array.isArray(parsed.favoriteTools) ? parsed.favoriteTools : [],
@@ -56,19 +53,11 @@ export class AppStateStore {
 
   getSnapshot(): AppStateSnapshot {
     return {
-      disclaimerAccepted: this.state.disclaimerAccepted,
       theme: this.state.theme,
       recentTools: this.state.recentTools.slice(),
       favoriteTools: this.state.favoriteTools.slice(),
       historyRecords: this.state.historyRecords.slice()
     };
-  }
-
-  acceptDisclaimer(): AppStateSnapshot {
-    this.state.disclaimerAccepted = true;
-    this.persist();
-    this.notify();
-    return this.getSnapshot();
   }
 
   setTheme(theme: AppThemeId): AppStateSnapshot {

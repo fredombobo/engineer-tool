@@ -1,4 +1,5 @@
 import { SourceStatus } from '../../core/Models';
+import { DryGasId, GasHumidityMode } from '../../shared/gas_condition/GasConditionTypes';
 
 export type FluidPhase = 'liquid' | 'gas' | 'steam';
 
@@ -8,6 +9,11 @@ export interface ControlValveCvInput {
   p1: number;
   p2: number;
   t1: number;
+  temperatureC?: number;
+  gasId?: DryGasId;
+  humidityMode?: GasHumidityMode;
+  relativeHumidityPercent?: number;
+  extraSteamKgH?: number;
   sg?: number;
   mw?: number;
   k?: number;
@@ -31,6 +37,11 @@ export interface ControlValveCvOutput {
   fk: number;
   upstreamDensity: number;
   volumetricFlow: number;
+  totalMassFlowKgH: number;
+  mixtureMolarMassGPerMol: number;
+  waterMoleFraction: number;
+  compressibilityFactor: number;
+  mixtureGamma: number;
   phaseLabel: string;
   sourceStatus: SourceStatus;
 }
@@ -43,6 +54,9 @@ export interface ControlValveMediaPreset {
   p1: number;
   p2: number;
   t1: number;
+  temperatureC?: number;
+  gasId?: DryGasId;
+  humidityMode?: GasHumidityMode;
   sg?: number;
   mw?: number;
   k?: number;

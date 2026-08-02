@@ -1,5 +1,38 @@
 ﻿# Runtime Smoke Results
 
+## 2026-08-02 2.1.0 Wet-Gas Cv Regression and Reviewer-Fix Recheck
+
+Status: debug/runtime passed; formal release APP blocked on the encrypted Release signing-backup password.
+
+- Device: HUAWEI Mate 60 Pro (`ALN-AL10`), HarmonyOS/OpenHarmony `6.1.0.115`, API 23, target `192.168.0.100:43859`.
+- Production-identity debug HAP `entry/build/default/outputs/default/entry-default-signed.hap` was rebuilt from the current source, passed signing-block, code-sign and SHA-256 digest verification, and its debug Profile contains the connected phone UDID. SHA-256: `1E6B1BA9711F7764B3D9CC6A771F4C9ABF1931413B046874814F8B772EC2476B`.
+- The HAP installed and launched as `engineering.tool.calculationb`; the home screen reports `56 / 56` tools.
+- Regression fixed and rechecked: changing a gas preset no longer resets the selected humidity mode behind the Select UI. After selecting `相对湿度 + 额外饱和蒸汽` and then `氯气 Cl₂`, the same humidity mode and its two inputs remain visible and are used by the calculation.
+- Wet-chlorine phone vector: `W=10000 kg/h`, `P1=600 kPa(abs)`, `P2=500 kPa(abs)`, `20 °C`, `RH=50%`, extra saturated steam `0.2 kg/h`, `xT=0.72`; result `Cv=91.745`, wet-gas total mass flow `10005.1502 kg/h`, `MWmix=70.799 g/mol`, water mole fraction `0.2023%`, `Z=0.92319`, and `k=1.34`.
+- Both `氯气为剧毒腐蚀性介质` and `湿氯气具有强腐蚀风险` DANGER warnings render below the wet-chlorine result.
+- Reviewer interaction recheck passed on this exact HAP: checked/highlighted `NPS`; checked/highlighted hydraulic `矩形 + 求坡度` and `圆形 + 求流量`; fitting label/color changed from `已启用` to `已停用`; checked/highlighted `并联`.
+- Fresh Hypium result: build successful; line coverage `77.81%`, function coverage `66.36%`, branch coverage `71.49%`. The wet-gas source contract and AppGallery reviewer-fix audit also pass.
+- Evidence is stored outside the release package under `artifacts/qa-evidence-2.1.0-wet-gas-20260802/` (`54` through `80` are the post-fix install and reviewer recheck).
+- DevEco's temporary automatic debug-signing paths/password fields were removed from `build-profile.json5` after installation; production metadata is restored and no local signing-material references remain in tracked configuration.
+- Formal release signing remains incomplete: the encrypted Release backup rejected the supplied candidate password, so no `2.1.0 / 3` Release `.app` has been generated or approved for upload.
+
+## 2026-08-01 2.1.0 / 56-Tool Reviewer-Fix Acceptance
+
+Status: passed.
+
+Scope: AppGallery reviewer-reported interactions and the new gas-reducer tool; this is not a replacement for a future full 56-tool calculation matrix.
+
+- Device: HUAWEI Mate 60 Pro (`ALN-AL10`), HarmonyOS/OpenHarmony `6.1.0.115`, phone target at `192.168.0.100:43859`.
+- The signed side-by-side debug HAP (`engineering.tool.calculationb.debug`, version `2.1.0 / 3`) passed `hap-sign-tool verify-app`, installed through HDC, launched successfully, and declares both `phone` and `tablet` device types.
+- Reviewer interaction 1 passed: Pipe Spec Lookup changes from checked/highlighted `DN` to checked/highlighted `NPS`.
+- Reviewer interaction 2 passed: Hydraulic Gradient visibly highlights each section (`矩形 / 梯形 / 圆形`) and target (`求流量 / 求坡度`); evidence includes trapezoid/flow, rectangle/slope, and circle/flow states.
+- Reviewer interaction 3 passed: Fitting Resistance toggles the visible label and color between `已启用` and `已停用`.
+- Reviewer interaction 4 passed: Pipe Series/Parallel visibly highlights checked `并联` and changes the explanatory text.
+- The new Gas Reducer Pressure Drop route opens and calculates with defaults. Model B returns `0.079 Pa`, outlet pressure `121.325 kPa(a)`, mass flow `8.994 kg/h`, and dual-model deviation `4.76%` with `模型一致`; warning and formula trace are rendered.
+- The layered 1024 px berry-pink icon is visible on the real launcher at app-icon size. The in-app engineering UI remains industrial blue for readability.
+- Runtime evidence is under `assets/appgallery/screenshots/qa-evidence-2.1.0-berry-pink/`.
+- Static audits also pass for hosted-privacy flow, reactive reviewer controls, the 1024 px layered icon, all 56 registered tools, and the gas-reducer safety/dual-model contract. Because the platform-hosted privacy declaration is injected by AppGallery rather than this side-loaded debug package, its production cold-start display still requires a post-upload store build check; the app no longer contains the duplicate custom first-launch gate.
+
 ## 2026-07-18 55-Tool Expansion Package
 
 Status: partially passed by explicit user stop.

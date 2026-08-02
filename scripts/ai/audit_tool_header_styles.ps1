@@ -25,7 +25,7 @@ Get-ChildItem -LiteralPath $pageDirectory -Filter '*Page.ets' | ForEach-Object {
   }
 }
 
-if ($backCount -ne 54 -or $favoriteCount -ne 54) {
+if ($backCount -ne 55 -or $favoriteCount -ne 55) {
   throw "tool header style coverage mismatch: back=$backCount favorite=$favoriteCount"
 }
 

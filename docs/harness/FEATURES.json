@@ -1,5 +1,5 @@
 ﻿{
-    "activeFeature":  "convection-ht-local-audit",
+    "activeFeature":  "gas-reducer-pressure-drop-v1",
     "features":  [
                      {
                          "id":  "unit-converter-v1",
@@ -1311,6 +1311,21 @@
                                        "system-edge conflict documented"
                                    ],
                          "smoke":  "Run bash scripts/ai/check.sh, install entry-default-signed.hap to 192.168.0.101:43859, open a recent tool, verify the tool page layout contains a Stack and back button, run uitest uiInput swipe 70 1400 500 1400 1200, and verify the returned layout contains Tabs, no back button, and the home 50 / 50 count. Evidence: artifacts/layout_swipe_open.json and artifacts/layout_swipe_return.json."
+                     },
+                     {
+                         "id":  "gas-reducer-pressure-drop-v1",
+                         "name":  "气体大小头压降 V1",
+                         "status":  "locally-closed",
+                         "scope":  [
+                                       "pure ArkTS hazardous-gas calculator",
+                                       "single-stage and two-stage reduction or expansion",
+                                       "mass, dry standard-volume, and actual-volume flow bases",
+                                       "dry, relative-humidity, extra-steam, and combined humidity modes",
+                                       "Model A and Model B cross-check",
+                                       "frozen WeChat 1.1.1 golden-vector regression",
+                                       "ArkUI page with local history and favorites"
+                                   ],
+                         "smoke":  "Open 气体大小头压降, use default hydrogen 20 kPag, 25°C, 100 Nm3/h, DN80→DN50 and verify total pressure drop near 0.00007917 kPa, model consistency, hazardous-gas warning, favorite, history, and back navigation."
                      },
                      {
                          "id":  "next-basic-tool",
